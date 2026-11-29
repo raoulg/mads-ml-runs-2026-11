@@ -1,0 +1,897 @@
+{
+ "code": {
+  "commit": "b48f9049e7cb1d8f887062f85513c3d4a6894a77",
+  "dirty": false,
+  "remote": "https://github.com/raoulg/MADS-MachineLearning-course"
+ },
+ "lesson": 2,
+ "run": {
+  "artifacts": {
+   "architecture.json": {
+    "flops_per_image": 6916096,
+    "input_shape": [
+     2,
+     187,
+     3
+    ],
+    "latency_us": 458.603,
+    "layers": [
+     {
+      "depth": 0,
+      "input_shape": [
+       2,
+       187,
+       3
+      ],
+      "leaf": false,
+      "name": "Beats",
+      "output_shape": [
+       2,
+       3
+      ],
+      "params": null,
+      "type": "Beats"
+     },
+     {
+      "depth": 1,
+      "input_shape": [
+       2,
+       187,
+       3
+      ],
+      "leaf": true,
+      "name": "noise",
+      "output_shape": [
+       2,
+       187,
+       3
+      ],
+      "params": 0,
+      "type": "GaussianNoise"
+     },
+     {
+      "depth": 1,
+      "input_shape": [
+       2,
+       187,
+       3
+      ],
+      "leaf": false,
+      "name": "narrow",
+      "output_shape": [
+       2,
+       187,
+       32
+      ],
+      "params": null,
+      "type": "Conv1D"
+     },
+     {
+      "depth": 2,
+      "input_shape": [
+       2,
+       3,
+       187
+      ],
+      "leaf": true,
+      "name": "conv",
+      "output_shape": [
+       2,
+       32,
+       187
+      ],
+      "params": 896,
+      "type": "Conv1d"
+     },
+     {
+      "depth": 2,
+      "input_shape": [
+       2,
+       187,
+       32
+      ],
+      "leaf": false,
+      "name": "0",
+      "output_shape": [
+       2,
+       187,
+       32
+      ],
+      "params": null,
+      "type": "Sequential"
+     },
+     {
+      "depth": 3,
+      "input_shape": [
+       2,
+       187,
+       32
+      ],
+      "leaf": false,
+      "name": "0",
+      "output_shape": [
+       2,
+       187,
+       32
+      ],
+      "params": null,
+      "type": "Conv1D"
+     },
+     {
+      "depth": 4,
+      "input_shape": [
+       2,
+       32,
+       187
+      ],
+      "leaf": true,
+      "name": "conv",
+      "output_shape": [
+       2,
+       32,
+       187
+      ],
+      "params": 9248,
+      "type": "Conv1d"
+     },
+     {
+      "depth": 3,
+      "input_shape": [
+       2,
+       187,
+       32
+      ],
+      "leaf": true,
+      "name": "1",
+      "output_shape": [
+       2,
+       187,
+       32
+      ],
+      "params": 0,
+      "type": "GELU"
+     },
+     {
+      "depth": 2,
+      "input_shape": [
+       2,
+       187,
+       32
+      ],
+      "leaf": false,
+      "name": "0",
+      "output_shape": [
+       2,
+       93,
+       32
+      ],
+      "params": null,
+      "type": "Pool1D"
+     },
+     {
+      "depth": 3,
+      "input_shape": [
+       2,
+       32,
+       187
+      ],
+      "leaf": true,
+      "name": "pool",
+      "output_shape": [
+       2,
+       32,
+       93
+      ],
+      "params": 0,
+      "type": "MaxPool1d"
+     },
+     {
+      "depth": 2,
+      "input_shape": [
+       2,
+       93,
+       32
+      ],
+      "leaf": false,
+      "name": "1",
+      "output_shape": [
+       2,
+       93,
+       32
+      ],
+      "params": null,
+      "type": "Sequential"
+     },
+     {
+      "depth": 3,
+      "input_shape": [
+       2,
+       93,
+       32
+      ],
+      "leaf": false,
+      "name": "0",
+      "output_shape": [
+       2,
+       93,
+       32
+      ],
+      "params": null,
+      "type": "Conv1D"
+     },
+     {
+      "depth": 4,
+      "input_shape": [
+       2,
+       32,
+       93
+      ],
+      "leaf": true,
+      "name": "conv",
+      "output_shape": [
+       2,
+       32,
+       93
+      ],
+      "params": 9248,
+      "type": "Conv1d"
+     },
+     {
+      "depth": 3,
+      "input_shape": [
+       2,
+       93,
+       32
+      ],
+      "leaf": true,
+      "name": "1",
+      "output_shape": [
+       2,
+       93,
+       32
+      ],
+      "params": 0,
+      "type": "GELU"
+     },
+     {
+      "depth": 2,
+      "input_shape": [
+       2,
+       93,
+       32
+      ],
+      "leaf": false,
+      "name": "1",
+      "output_shape": [
+       2,
+       46,
+       32
+      ],
+      "params": null,
+      "type": "Pool1D"
+     },
+     {
+      "depth": 3,
+      "input_shape": [
+       2,
+       32,
+       93
+      ],
+      "leaf": true,
+      "name": "pool",
+      "output_shape": [
+       2,
+       32,
+       46
+      ],
+      "params": 0,
+      "type": "MaxPool1d"
+     },
+     {
+      "depth": 2,
+      "input_shape": [
+       2,
+       46,
+       32
+      ],
+      "leaf": false,
+      "name": "2",
+      "output_shape": [
+       2,
+       46,
+       32
+      ],
+      "params": null,
+      "type": "Sequential"
+     },
+     {
+      "depth": 3,
+      "input_shape": [
+       2,
+       46,
+       32
+      ],
+      "leaf": false,
+      "name": "0",
+      "output_shape": [
+       2,
+       46,
+       32
+      ],
+      "params": null,
+      "type": "Conv1D"
+     },
+     {
+      "depth": 4,
+      "input_shape": [
+       2,
+       32,
+       46
+      ],
+      "leaf": true,
+      "name": "conv",
+      "output_shape": [
+       2,
+       32,
+       46
+      ],
+      "params": 9248,
+      "type": "Conv1d"
+     },
+     {
+      "depth": 3,
+      "input_shape": [
+       2,
+       46,
+       32
+      ],
+      "leaf": true,
+      "name": "1",
+      "output_shape": [
+       2,
+       46,
+       32
+      ],
+      "params": 0,
+      "type": "GELU"
+     },
+     {
+      "depth": 2,
+      "input_shape": [
+       2,
+       46,
+       32
+      ],
+      "leaf": false,
+      "name": "2",
+      "output_shape": [
+       2,
+       23,
+       32
+      ],
+      "params": null,
+      "type": "Pool1D"
+     },
+     {
+      "depth": 3,
+      "input_shape": [
+       2,
+       32,
+       46
+      ],
+      "leaf": true,
+      "name": "pool",
+      "output_shape": [
+       2,
+       32,
+       23
+      ],
+      "params": 0,
+      "type": "MaxPool1d"
+     },
+     {
+      "depth": 2,
+      "input_shape": [
+       2,
+       23,
+       32
+      ],
+      "leaf": false,
+      "name": "3",
+      "output_shape": [
+       2,
+       23,
+       32
+      ],
+      "params": null,
+      "type": "Sequential"
+     },
+     {
+      "depth": 3,
+      "input_shape": [
+       2,
+       23,
+       32
+      ],
+      "leaf": false,
+      "name": "0",
+      "output_shape": [
+       2,
+       23,
+       32
+      ],
+      "params": null,
+      "type": "Conv1D"
+     },
+     {
+      "depth": 4,
+      "input_shape": [
+       2,
+       32,
+       23
+      ],
+      "leaf": true,
+      "name": "conv",
+      "output_shape": [
+       2,
+       32,
+       23
+      ],
+      "params": 9248,
+      "type": "Conv1d"
+     },
+     {
+      "depth": 3,
+      "input_shape": [
+       2,
+       23,
+       32
+      ],
+      "leaf": true,
+      "name": "1",
+      "output_shape": [
+       2,
+       23,
+       32
+      ],
+      "params": 0,
+      "type": "GELU"
+     },
+     {
+      "depth": 2,
+      "input_shape": [
+       2,
+       23,
+       32
+      ],
+      "leaf": false,
+      "name": "3",
+      "output_shape": [
+       2,
+       11,
+       32
+      ],
+      "params": null,
+      "type": "Pool1D"
+     },
+     {
+      "depth": 3,
+      "input_shape": [
+       2,
+       32,
+       23
+      ],
+      "leaf": true,
+      "name": "pool",
+      "output_shape": [
+       2,
+       32,
+       11
+      ],
+      "params": 0,
+      "type": "MaxPool1d"
+     },
+     {
+      "depth": 1,
+      "input_shape": [
+       2,
+       11,
+       32
+      ],
+      "leaf": false,
+      "name": "recurrent",
+      "output_shape": [
+       2,
+       11,
+       32
+      ],
+      "params": null,
+      "type": "Recurrent"
+     },
+     {
+      "depth": 2,
+      "input_shape": [
+       2,
+       11,
+       32
+      ],
+      "leaf": true,
+      "name": "rnn",
+      "output_shape": [
+       2,
+       11,
+       32
+      ],
+      "params": 6336,
+      "type": "GRU"
+     },
+     {
+      "depth": 1,
+      "input_shape": [
+       2,
+       11,
+       32
+      ],
+      "leaf": false,
+      "name": "gating",
+      "output_shape": [
+       2,
+       11,
+       32
+      ],
+      "params": null,
+      "type": "Gate"
+     },
+     {
+      "depth": 2,
+      "input_shape": [
+       2,
+       11,
+       32
+      ],
+      "leaf": true,
+      "name": "project",
+      "output_shape": [
+       2,
+       11,
+       32
+      ],
+      "params": 1056,
+      "type": "Linear"
+     },
+     {
+      "depth": 1,
+      "input_shape": [
+       2,
+       12,
+       1
+      ],
+      "leaf": false,
+      "name": "spike_kernel",
+      "output_shape": [
+       2,
+       12,
+       8
+      ],
+      "params": null,
+      "type": "Conv1D"
+     },
+     {
+      "depth": 2,
+      "input_shape": [
+       2,
+       1,
+       12
+      ],
+      "leaf": true,
+      "name": "conv",
+      "output_shape": [
+       2,
+       8,
+       12
+      ],
+      "params": 32,
+      "type": "Conv1d"
+     },
+     {
+      "depth": 1,
+      "input_shape": [
+       2,
+       2
+      ],
+      "leaf": false,
+      "name": "timing_net",
+      "output_shape": [
+       2,
+       16
+      ],
+      "params": null,
+      "type": "Sequential"
+     },
+     {
+      "depth": 2,
+      "input_shape": [
+       2,
+       2
+      ],
+      "leaf": true,
+      "name": "0",
+      "output_shape": [
+       2,
+       16
+      ],
+      "params": 48,
+      "type": "Linear"
+     },
+     {
+      "depth": 2,
+      "input_shape": [
+       2,
+       16
+      ],
+      "leaf": true,
+      "name": "1",
+      "output_shape": [
+       2,
+       16
+      ],
+      "params": 0,
+      "type": "GELU"
+     },
+     {
+      "depth": 1,
+      "input_shape": [
+       2,
+       464
+      ],
+      "leaf": true,
+      "name": "drop",
+      "output_shape": [
+       2,
+       464
+      ],
+      "params": 0,
+      "type": "Dropout"
+     },
+     {
+      "depth": 1,
+      "input_shape": [
+       2,
+       464
+      ],
+      "leaf": true,
+      "name": "classifier",
+      "output_shape": [
+       2,
+       2
+      ],
+      "params": 930,
+      "type": "Linear"
+     }
+    ],
+    "n_params": 46290,
+    "n_trainable": 46290,
+    "output_shape": [
+     2,
+     3
+    ],
+    "signature": "GaussianNoise > Conv1d(187->187) > Conv1d(187->187) > GELU > MaxPool1d > Conv1d(93->93) > GELU > MaxPool1d > Conv1d(46->46) > GELU > MaxPool1d > Conv1d(23->23) > GELU > MaxPool1d > GRU(32->32) > Linear(32->32) > Conv1d(12->12) > Linear(2->16) > GELU > Dropout > Linear(464->2)",
+    "summary": "===================================================================================================================\nLayer (type:depth-idx)                   Input Shape               Output Shape              Param #\n===================================================================================================================\nBeats                                    [2, 187, 3]               [2, 3]                    --\n\u251c\u2500GaussianNoise: 1-1                     [2, 187, 3]               [2, 187, 3]               --\n\u251c\u2500Conv1D: 1-2                            [2, 187, 3]               [2, 187, 32]              --\n\u2502    \u2514\u2500Conv1d: 2-1                       [2, 3, 187]               [2, 32, 187]              896\n\u251c\u2500ModuleList: 1-9                        --                        --                        (recursive)\n\u2502    \u2514\u2500Sequential: 2-2                   [2, 187, 32]              [2, 187, 32]              --\n\u2502    \u2502    \u2514\u2500Conv1D: 3-1                  [2, 187, 32]              [2, 187, 32]              --\n\u2502    \u2502    \u2502    \u2514\u2500Conv1d: 4-1             [2, 32, 187]              [2, 32, 187]              9,248\n\u2502    \u2502    \u2514\u2500GELU: 3-2                    [2, 187, 32]              [2, 187, 32]              --\n\u251c\u2500ModuleList: 1-10                       --                        --                        --\n\u2502    \u2514\u2500Pool1D: 2-3                       [2, 187, 32]              [2, 93, 32]               --\n\u2502    \u2502    \u2514\u2500MaxPool1d: 3-3               [2, 32, 187]              [2, 32, 93]               --\n\u251c\u2500ModuleList: 1-9                        --                        --                        (recursive)\n\u2502    \u2514\u2500Sequential: 2-4                   [2, 93, 32]               [2, 93, 32]               --\n\u2502    \u2502    \u2514\u2500Conv1D: 3-4                  [2, 93, 32]               [2, 93, 32]               --\n\u2502    \u2502    \u2502    \u2514\u2500Conv1d: 4-2             [2, 32, 93]               [2, 32, 93]               9,248\n\u2502    \u2502    \u2514\u2500GELU: 3-5                    [2, 93, 32]               [2, 93, 32]               --\n\u251c\u2500ModuleList: 1-10                       --                        --                        --\n\u2502    \u2514\u2500Pool1D: 2-5                       [2, 93, 32]               [2, 46, 32]               --\n\u2502    \u2502    \u2514\u2500MaxPool1d: 3-6               [2, 32, 93]               [2, 32, 46]               --\n\u251c\u2500ModuleList: 1-9                        --                        --                        (recursive)\n\u2502    \u2514\u2500Sequential: 2-6                   [2, 46, 32]               [2, 46, 32]               --\n\u2502    \u2502    \u2514\u2500Conv1D: 3-7                  [2, 46, 32]               [2, 46, 32]               --\n\u2502    \u2502    \u2502    \u2514\u2500Conv1d: 4-3             [2, 32, 46]               [2, 32, 46]               9,248\n\u2502    \u2502    \u2514\u2500GELU: 3-8                    [2, 46, 32]               [2, 46, 32]               --\n\u251c\u2500ModuleList: 1-10                       --                        --                        --\n\u2502    \u2514\u2500Pool1D: 2-7                       [2, 46, 32]               [2, 23, 32]               --\n\u2502    \u2502    \u2514\u2500MaxPool1d: 3-9               [2, 32, 46]               [2, 32, 23]               --\n\u251c\u2500ModuleList: 1-9                        --                        --                        (recursive)\n\u2502    \u2514\u2500Sequential: 2-8                   [2, 23, 32]               [2, 23, 32]               --\n\u2502    \u2502    \u2514\u2500Conv1D: 3-10                 [2, 23, 32]               [2, 23, 32]               --\n\u2502    \u2502    \u2502    \u2514\u2500Conv1d: 4-4             [2, 32, 23]               [2, 32, 23]               9,248\n\u2502    \u2502    \u2514\u2500GELU: 3-11                   [2, 23, 32]               [2, 23, 32]               --\n\u251c\u2500ModuleList: 1-10                       --                        --                        --\n\u2502    \u2514\u2500Pool1D: 2-9                       [2, 23, 32]               [2, 11, 32]               --\n\u2502    \u2502    \u2514\u2500MaxPool1d: 3-12              [2, 32, 23]               [2, 32, 11]               --\n\u251c\u2500Recurrent: 1-11                        [2, 11, 32]               [2, 11, 32]               --\n\u2502    \u2514\u2500GRU: 2-10                         [2, 11, 32]               [2, 11, 32]               6,336\n\u251c\u2500Gate: 1-12                             [2, 11, 32]               [2, 11, 32]               --\n\u2502    \u2514\u2500Linear: 2-11                      [2, 11, 32]               [2, 11, 32]               1,056\n\u251c\u2500Conv1D: 1-13                           [2, 12, 1]                [2, 12, 8]                --\n\u2502    \u2514\u2500Conv1d: 2-12                      [2, 1, 12]                [2, 8, 12]                32\n\u251c\u2500Sequential: 1-14                       [2, 2]                    [2, 16]                   --\n\u2502    \u2514\u2500Linear: 2-13                      [2, 2]                    [2, 16]                   48\n\u2502    \u2514\u2500GELU: 2-14                        [2, 16]                   [2, 16]                   --\n\u251c\u2500Dropout: 1-15                          [2, 464]                  [2, 464]                  --\n\u251c\u2500Linear: 1-16                           [2, 464]                  [2, 2]                    930\n===================================================================================================================\nTotal params: 46,290\nTrainable params: 46,290\nNon-trainable params: 0\nTotal mult-adds (Units.MEGABYTES): 6.93\n===================================================================================================================\nInput size (MB): 0.00\nForward/backward pass size (MB): 0.29\nParams size (MB): 0.19\nEstimated Total Size (MB): 0.48\n==================================================================================================================="
+   },
+   "design.py": "\"\"\"The design of your study: a model of one heartbeat as a supergraph, one typed stage per\r\noperation.\r\n\r\nA beat is `(batch, 187, 1)`: 187 steps, one channel; with `neighbours` it is\r\n`(batch, 187, 3)`. The design reads it with kernels, shortens it block by block, and\r\nclassifies it as N, S or V. Every block the search may\r\nleave out is a choice in `forward` (`if self.config.state:`), and `@option(\"state\")` on\r\nits stage names the axis of the search space that decides it. The config a trial draws\r\npicks the subgraph that is built. `option` and `Design` are in `vectormesh.design`, the\r\nsame for every lesson.\r\n\r\nThe choices of this design, each a bet about the data (slide 18):\r\n\r\n- `kernel_size`, `width`, `depth`: how far one position sees, through depth;\r\n- `downsample`: a pool of 2 or a kernel with stride 2 after every block;\r\n- `parallel`: a second, wider kernel beside the first, concatenated on the channels;\r\n- `fold`: the beat folded to `(11, 17)` and read by a 2D kernel, beside the 1D one;\r\n- `skip`: a skip around every block;\r\n- `excite`: squeeze-excite on the channels of every block;\r\n- `state`: a GRU over the shortened beat;\r\n- `gate`: a gate on the features before the head;\r\n- `sigma`, `norm`, `dropout`: input noise, a norm in every block, dropout before the head;\r\n- `neighbours`: the beat before and the beat after as two channels beside the beat\r\n  (`neighbours.py` stacks them), so the first kernel reads 3 channels instead of 1;\r\n- `spike`: a branch on the first 0.1 s of the beat itself, where a narrow spike (N, S)\r\n  and a wide one (V) differ;\r\n- `timing`: a branch on the gap before and the gap after the beat, relative to the\r\n  normal gap (`neighbours.py` computes them); the model then takes `(beat, gaps)`;\r\n- `twostep`: the output as two questions in a row, V or not, then N or S, instead of\r\n  one choice of three.\r\n\r\nRead it in atlas before you train anything: the shape on every arrow, and where a choice\r\nleaves a stage out.\r\n\r\n    atlas-code-nightly view notebooks/2_kernels_state_and_gates/exercises\r\n\r\nRun it from the root of the course repository to build every combination of the options\r\nand see the shape after every stage:\r\n\r\n    uv run notebooks/2_kernels_state_and_gates/exercises/designs.py\r\n\r\nTo design your own:\r\n\r\n1. Add a stage: a method of `Beats` whose signature says the shape it takes and the\r\n   shape it gives, under `@jaxtyped(typechecker=beartype)`. Build its layers in\r\n   `__init__`, only when the config chooses it.\r\n2. If the search may leave it out, mark it `@option(\"<axis>\")`, give `Config` a field\r\n   `<axis>: bool = False`, and call it in `forward` under `if self.config.<axis>:`.\r\n3. Add the axis to `SPACE` in `study.py`: `\"<axis>\": Choice([False, True])`.\r\n\"\"\"\r\n\r\nfrom dataclasses import dataclass\r\nfrom typing import Literal\r\n\r\nimport torch\r\nfrom beartype import beartype\r\nfrom jaxtyping import Float, jaxtyped\r\nfrom torch import Tensor, nn\r\nfrom vectormesh.components import (\r\n    Conv1D,\r\n    Conv2D,\r\n    Gate,\r\n    GaussianNoise,\r\n    Norm,\r\n    Pool1D,\r\n    Recurrent,\r\n)\r\nfrom vectormesh.design import Design, option\r\n\r\nSTEPS = 187\r\nSPIKE = 12  # the first 12 steps of a beat: 0.1 s at 125 steps per second\r\nSPIKE_WIDTH = 8  # channels of the spike branch's kernel\r\nTIMING_WIDTH = 16  # features of the timing branch\r\nGAPS = 2  # the gap before and the gap after\r\nFOLD = (11, 17)  # 11 * 17 = 187: the beat as a grid of 11 rows of 17 steps\r\n\r\n\r\n@dataclass(frozen=True)\r\nclass Config:\r\n    \"\"\"The choices of the design. The search space draws them (`SPACE` in `study.py`);\r\n    a field the space leaves out keeps its default here.\"\"\"\r\n\r\n    kernel_size: int = 5\r\n    width: int = 32  # channels after the first kernel\r\n    depth: int = 3  # blocks, each followed by a downsample of 2\r\n    downsample: Literal[\"pool\", \"stride\"] = \"pool\"\r\n    norm: Literal[\"none\", \"batch\", \"layer\"] = \"none\"\r\n    sigma: float = 0.0  # Gaussian noise on the beat, relative to its spread\r\n    dropout: float = 0.0  # before the head\r\n    wide_kernel: int = 15  # the second kernel of `parallel`\r\n    parallel: bool = False\r\n    fold: bool = False\r\n    skip: bool = False\r\n    excite: bool = False\r\n    state: bool = False\r\n    gate: bool = False\r\n    neighbours: bool = False  # 3 channels: before, the beat, after\r\n    spike: bool = False  # a branch on the first 0.1 s of the beat itself\r\n    timing: bool = False  # a branch on the gaps before and after\r\n    twostep: bool = False  # V or not, then N or S\r\n\r\n\r\ndef shortened(steps: int, depth: int, downsample: str) -> int:\r\n    \"\"\"The length of the sequence after `depth` downsamples of 2.\"\"\"\r\n    for _ in range(depth):\r\n        steps = steps // 2 if downsample == \"pool\" else (steps + 1) // 2\r\n    return steps\r\n\r\n\r\nclass SqueezeExcite(nn.Module):\r\n    \"\"\"A gate on whole channels: squeeze the sequence axis away, then a narrow network\r\n    and a sigmoid give every channel one multiplier between 0 and 1.\"\"\"\r\n\r\n    def __init__(self, channels: int, reduction: int = 4) -> None:\r\n        super().__init__()\r\n        narrow = max(channels // reduction, 1)\r\n        self.excite = nn.Sequential(\r\n            nn.Linear(channels, narrow),\r\n            nn.GELU(),\r\n            nn.Linear(narrow, channels),\r\n            nn.Sigmoid(),\r\n        )\r\n\r\n    def forward(self, x: Tensor) -> Tensor:\r\n        return x * self.excite(x.mean(dim=1)).unsqueeze(1)\r\n\r\n\r\nclass Beats(nn.Module):\r\n    \"\"\"A beat in, a score per class out. Each stage is a method whose signature states the\r\n    shape it takes and the shape it gives, in the widths this model was built with, and\r\n    `@jaxtyped` checks that statement on every call.\"\"\"\r\n\r\n    wide: Conv1D\r\n    join: Conv1D\r\n    grid: Conv2D\r\n    excitations: nn.ModuleList\r\n    recurrent: Recurrent\r\n    gating: Gate\r\n    spike_kernel: Conv1D\r\n    timing_net: nn.Sequential\r\n\r\n    def __init__(self, config: Config, n_classes: int) -> None:\r\n        super().__init__()\r\n        if config.depth < 1:\r\n            raise ValueError(\r\n                \"Beats: depth must be at least 1; without a block the model is the \"\r\n                \"linear baseline, which study.py measures by itself\"\r\n            )\r\n        self.config = config\r\n        self.width = config.width\r\n        self.n_classes = n_classes\r\n        self.steps = STEPS\r\n        self.channels = 3 if config.neighbours else 1\r\n        self.short = shortened(STEPS, config.depth, config.downsample)\r\n        width, k = config.width, config.kernel_size\r\n\r\n        self.noise = GaussianNoise(sigma=config.sigma)\r\n        self.narrow = Conv1D(self.channels, width, k, padding=k // 2)\r\n        # an optional stage's layers exist only in the subgraph that uses them, so\r\n        # n_params counts what the trial trained\r\n        if config.parallel:\r\n            wk = config.wide_kernel\r\n            self.wide = Conv1D(self.channels, width, wk, padding=wk // 2)\r\n            self.join = Conv1D(2 * width, width, 1)\r\n        if config.fold:\r\n            self.grid = Conv2D(1, width, 3, padding=1)\r\n        self.blocks = nn.ModuleList()\r\n        self.downs = nn.ModuleList()\r\n        for _ in range(config.depth):\r\n            layers: list[nn.Module] = [Conv1D(width, width, k, padding=k // 2)]\r\n            if config.norm != \"none\":\r\n                layers.append(Norm(width, kind=config.norm))\r\n            layers.append(nn.GELU())\r\n            self.blocks.append(nn.Sequential(*layers))\r\n            self.downs.append(\r\n                Pool1D(2)\r\n                if config.downsample == \"pool\"\r\n                else Conv1D(width, width, 3, stride=2, padding=1)\r\n            )\r\n        if config.excite:\r\n            self.excitations = nn.ModuleList(\r\n                SqueezeExcite(width) for _ in range(config.depth)\r\n            )\r\n        if config.state:\r\n            self.recurrent = Recurrent(width, width, kind=\"gru\")\r\n        if config.gate:\r\n            self.gating = Gate(width)\r\n        self.drop = nn.Dropout(config.dropout)\r\n        self.n_features = self.short * width\r\n        self.spike_features = SPIKE * SPIKE_WIDTH\r\n        self.timing_width = TIMING_WIDTH\r\n        if config.spike:\r\n            self.spike_kernel = Conv1D(1, SPIKE_WIDTH, 3, padding=1)\r\n            self.n_features += self.spike_features\r\n        if config.timing:\r\n            self.timing_net = nn.Sequential(nn.Linear(GAPS, TIMING_WIDTH), nn.GELU())\r\n            self.n_features += TIMING_WIDTH\r\n        if config.twostep and n_classes != 3:\r\n            raise ValueError(\"Beats: twostep needs the three classes N, S and V\")\r\n        # two scores (V or not; S or N) with twostep, else one per class\r\n        self.n_scores = 2 if config.twostep else n_classes\r\n        self.classifier = nn.Linear(self.n_features, self.n_scores)\r\n\r\n    @jaxtyped(typechecker=beartype)\r\n    def perturb(\r\n        self, beat: Float[Tensor, \"batch {self.steps} {self.channels}\"]\r\n    ) -> Float[Tensor, \"batch {self.steps} {self.channels}\"]:\r\n        return self.noise(beat)\r\n\r\n    @jaxtyped(typechecker=beartype)\r\n    def kernel(\r\n        self, beat: Float[Tensor, \"batch {self.steps} {self.channels}\"]\r\n    ) -> Float[Tensor, \"batch {self.steps} {self.width}\"]:\r\n        return self.narrow(beat)\r\n\r\n    @option(\"parallel\")\r\n    @jaxtyped(typechecker=beartype)\r\n    def parallel(\r\n        self,\r\n        beat: Float[Tensor, \"batch {self.steps} {self.channels}\"],\r\n        narrow: Float[Tensor, \"batch {self.steps} {self.width}\"],\r\n    ) -> Float[Tensor, \"batch {self.steps} {self.width}\"]:\r\n        both = torch.cat([narrow, self.wide(beat)], dim=-1)  # (batch, steps, 2 width)\r\n        return self.join(both)\r\n\r\n    @option(\"fold\")\r\n    @jaxtyped(typechecker=beartype)\r\n    def fold(\r\n        self, beat: Float[Tensor, \"batch {self.steps} {self.channels}\"]\r\n    ) -> Float[Tensor, \"batch {self.steps} {self.width}\"]:\r\n        own = beat[..., self.channels // 2]  # the beat itself, not its neighbours\r\n        grid = own.reshape(-1, 1, *FOLD)  # (batch, 1, 11, 17)\r\n        seen = self.grid(grid)  # (batch, width, 11, 17)\r\n        return seen.flatten(2).transpose(1, 2)  # back to (batch, 187, width)\r\n\r\n    @jaxtyped(typechecker=beartype)\r\n    def block(\r\n        self, features: Float[Tensor, \"batch steps {self.width}\"], i: int\r\n    ) -> Float[Tensor, \"batch steps {self.width}\"]:\r\n        return self.blocks[i](features)\r\n\r\n    @option(\"skip\")\r\n    @jaxtyped(typechecker=beartype)\r\n    def skip(\r\n        self,\r\n        features: Float[Tensor, \"batch steps {self.width}\"],\r\n        block: Float[Tensor, \"batch steps {self.width}\"],\r\n    ) -> Float[Tensor, \"batch steps {self.width}\"]:\r\n        return features + block\r\n\r\n    @option(\"excite\")\r\n    @jaxtyped(typechecker=beartype)\r\n    def excite(\r\n        self, features: Float[Tensor, \"batch steps {self.width}\"], i: int\r\n    ) -> Float[Tensor, \"batch steps {self.width}\"]:\r\n        return self.excitations[i](features)\r\n\r\n    @jaxtyped(typechecker=beartype)\r\n    def downsample(\r\n        self, features: Float[Tensor, \"batch steps {self.width}\"], i: int\r\n    ) -> Float[Tensor, \"batch shorter {self.width}\"]:\r\n        return self.downs[i](features)\r\n\r\n    @option(\"state\")\r\n    @jaxtyped(typechecker=beartype)\r\n    def state(\r\n        self, features: Float[Tensor, \"batch {self.short} {self.width}\"]\r\n    ) -> Float[Tensor, \"batch {self.short} {self.width}\"]:\r\n        return self.recurrent(features)\r\n\r\n    @option(\"gate\")\r\n    @jaxtyped(typechecker=beartype)\r\n    def gate(\r\n        self, features: Float[Tensor, \"batch {self.short} {self.width}\"]\r\n    ) -> Float[Tensor, \"batch {self.short} {self.width}\"]:\r\n        return self.gating(features)\r\n\r\n    @jaxtyped(typechecker=beartype)\r\n    def flatten(\r\n        self, features: Float[Tensor, \"batch {self.short} {self.width}\"]\r\n    ) -> Float[Tensor, \"batch {self.short}*{self.width}\"]:\r\n        return features.flatten(1)\r\n\r\n    @option(\"spike\")\r\n    @jaxtyped(typechecker=beartype)\r\n    def spike(\r\n        self, beat: Float[Tensor, \"batch {self.steps} {self.channels}\"]\r\n    ) -> Float[Tensor, \"batch {self.spike_features}\"]:\r\n        own = self.channels // 2  # the beat itself, not its neighbours\r\n        start = beat[:, :SPIKE, own : own + 1]  # (batch, 12, 1)\r\n        return nn.functional.gelu(self.spike_kernel(start)).flatten(1)\r\n\r\n    @option(\"timing\")\r\n    @jaxtyped(typechecker=beartype)\r\n    def timing(\r\n        self, gaps: Float[Tensor, \"batch 2\"]\r\n    ) -> Float[Tensor, \"batch {self.timing_width}\"]:\r\n        return self.timing_net(gaps)\r\n\r\n    @jaxtyped(typechecker=beartype)\r\n    def classify(\r\n        self, features: Float[Tensor, \"batch {self.n_features}\"]\r\n    ) -> Float[Tensor, \"batch {self.n_scores}\"]:\r\n        return self.classifier(self.drop(features))\r\n\r\n    @option(\"twostep\")\r\n    @jaxtyped(typechecker=beartype)\r\n    def twostep(\r\n        self, scores: Float[Tensor, \"batch 2\"]\r\n    ) -> Float[Tensor, \"batch {self.n_classes}\"]:\r\n        \"\"\"Two questions as three classes: P(V) from the first score, P(S | not V)\r\n        from the second; P(N) = (1 - P(V)) (1 - P(S | not V)). It gives the log of\r\n        each, which the loss and the argmax take as they take scores.\"\"\"\r\n        v, s = scores[:, 0], scores[:, 1]\r\n        not_v = nn.functional.logsigmoid(-v)\r\n        n = not_v + nn.functional.logsigmoid(-s)\r\n        return torch.stack(\r\n            [n, not_v + nn.functional.logsigmoid(s), nn.functional.logsigmoid(v)], dim=1\r\n        )\r\n\r\n    @jaxtyped(typechecker=beartype)\r\n    def forward(\r\n        self,\r\n        inputs: Float[Tensor, \"batch {self.steps} {self.channels}\"]\r\n        | tuple[\r\n            Float[Tensor, \"batch {self.steps} {self.channels}\"],\r\n            Float[Tensor, \"batch 2\"],\r\n        ],\r\n    ) -> Float[Tensor, \"batch {self.n_classes}\"]:\r\n        # with timing the model takes (beat, gaps), else the beat alone\r\n        beat, gaps = inputs if isinstance(inputs, tuple) else (inputs, None)\r\n        beat = self.perturb(beat)\r\n        features = self.kernel(beat)\r\n        if self.config.parallel:\r\n            features = self.parallel(beat, features)\r\n        if self.config.fold:\r\n            features = features + self.fold(beat)\r\n        for i in range(self.config.depth):\r\n            block = self.block(features, i)\r\n            if self.config.skip:\r\n                block = self.skip(features, block)\r\n            if self.config.excite:\r\n                block = self.excite(block, i)\r\n            features = self.downsample(block, i)\r\n        if self.config.state:\r\n            features = self.state(features)\r\n        if self.config.gate:\r\n            features = self.gate(features)\r\n        parts = [self.flatten(features)]\r\n        if self.config.spike:\r\n            parts.append(self.spike(beat))\r\n        if self.config.timing:\r\n            if gaps is None:\r\n                raise ValueError(\"Beats: timing needs (beat, gaps) as input\")\r\n            parts.append(self.timing(gaps))\r\n        scores = self.classify(torch.cat(parts, dim=1))\r\n        if self.config.twostep:\r\n            return self.twostep(scores)\r\n        return scores\r\n\r\n\r\n# The model and the config that switches its options, as the study reads them.\r\nDESIGN = Design(Beats, Config)\r\n\r\n\r\nif __name__ == \"__main__\":\r\n    # two beats are enough to trace every shape; the gaps (on time) are read only by\r\n    # the combinations with timing\r\n    DESIGN.show((torch.randn(2, STEPS, 1), torch.ones(2, GAPS)), n_classes=3)\r\n"
+  },
+  "attrs": {
+   "accuracy": [
+    0.52711,
+    0.73297,
+    0.82031,
+    0.90636,
+    0.87663,
+    0.93391,
+    0.88131,
+    0.91072
+   ],
+   "architecture": "GaussianNoise > Conv1d(187->187) > Conv1d(187->187) > GELU > MaxPool1d > Conv1d(93->93) > GELU > MaxPool1d > Conv1d(46->46) > GELU > MaxPool1d > Conv1d(23->23) > GELU > MaxPool1d > GRU(32->32) > Linear(32->32) > Conv1d(12->12) > Linear(2->16) > GELU > Dropout > Linear(464->2)",
+   "channels": 3,
+   "class_weight": 1.0,
+   "config": {
+    "class_weight": 1.0,
+    "dataset": "mitbih",
+    "depth": 4,
+    "downsample": "pool",
+    "dropout": 0.0,
+    "epochs": 8,
+    "excite": false,
+    "fold": false,
+    "gate": true,
+    "kernel_size": 9,
+    "lr": 0.001,
+    "neighbours": true,
+    "norm": "none",
+    "parallel": false,
+    "sigma": 0.0,
+    "skip": true,
+    "spike": true,
+    "state": true,
+    "timing": true,
+    "twostep": true,
+    "width": 32
+   },
+   "confusion": {
+    "classes": [
+     "N",
+     "S",
+     "V"
+    ],
+    "counts": [
+     [
+      10369,
+      443,
+      172
+     ],
+     [
+      129,
+      74,
+      179
+     ],
+     [
+      137,
+      45,
+      829
+     ]
+    ]
+   },
+   "dataset": "mitbih",
+   "depth": 4,
+   "downsample": "pool",
+   "dropout": 0.0,
+   "epochs": 8,
+   "excite": false,
+   "flops_per_image": 6916096,
+   "fold": false,
+   "gate": true,
+   "kernel_size": 9,
+   "latency_us": 458.603,
+   "lr": 0.001,
+   "macro_recall": [
+    0.29817,
+    0.50673,
+    0.59259,
+    0.64185,
+    0.63688,
+    0.66208,
+    0.642,
+    0.65257
+   ],
+   "metrics": {
+    "accuracy": 0.91072,
+    "f1": {
+     "N": 0.95925,
+     "S": 0.15678,
+     "V": 0.75673
+    },
+    "macro_recall": 0.65257,
+    "precision": {
+     "N": 0.97499,
+     "S": 0.13167,
+     "V": 0.70254
+    },
+    "recall": {
+     "N": 0.94401,
+     "S": 0.19372,
+     "V": 0.81998
+    }
+   },
+   "n_params": 46290,
+   "neighbours": true,
+   "norm": "none",
+   "parallel": false,
+   "role": "trial",
+   "run_id": "848c098ac9274a889acfc3231bf1b8bd",
+   "session": "2026-11-29 12:09:43",
+   "sigma": 0.0,
+   "skip": true,
+   "spike": true,
+   "state": true,
+   "steps": 187,
+   "test_loss": [
+    1.57109,
+    1.09488,
+    0.82234,
+    0.93304,
+    0.90951,
+    0.98023,
+    0.95393,
+    1.11456
+   ],
+   "timing": true,
+   "train_loss": [
+    0.68559,
+    0.28009,
+    0.16898,
+    0.11985,
+    0.08834,
+    0.06813,
+    0.05854,
+    0.05235
+   ],
+   "train_seconds": 207.917,
+   "twostep": true,
+   "width": 32
+  },
+  "distributions": {},
+  "end_time": 1795953293421,
+  "experiment": "lesson2-study-wai-two-step-branches",
+  "intermediate": [
+   {
+    "step": 0,
+    "value": 0.2981684499289015
+   },
+   {
+    "step": 1,
+    "value": 0.5067289841776218
+   },
+   {
+    "step": 2,
+    "value": 0.5925913485902571
+   },
+   {
+    "step": 3,
+    "value": 0.6418482866806087
+   },
+   {
+    "step": 4,
+    "value": 0.6368756591470556
+   },
+   {
+    "step": 5,
+    "value": 0.6620804103752183
+   },
+   {
+    "step": 6,
+    "value": 0.6420048078119707
+   },
+   {
+    "step": 7,
+    "value": 0.6525689878035981
+   }
+  ],
+  "params": {},
+  "run_id": "848c098ac9274a889acfc3231bf1b8bd",
+  "run_name": "trial-08",
+  "start_time": 1795953006398,
+  "status": "COMPLETE",
+  "study": {
+   "attrs": {
+    "budget": {
+     "epochs": 8,
+     "machine": "Windows AMD64",
+     "measured_on": "lesson2-notebook",
+     "minutes": 120.0,
+     "n_trials": 27,
+     "repeats": 3,
+     "searched_axes": 0,
+     "seconds_per_trial": 218.14,
+     "trials_per_axis": 27.0
+    },
+    "expects": "I expect V recall to rise to about 0.9 through the spike branch, S recall to about 0.3 through the timing branch, and N to stay about 0.9, so macro recall about 0.70 (control: 0.638). I expect to beat Patrick's rhythm study because my model decides S only after V has been ruled out, and V is clearly recognisable by its wide spike.",
+    "idea": "a spike branch, a timing branch and a two-step output (v or not, then n or s) beside my package",
+    "idea_author": "cloudy1055",
+    "idea_id": "8ab9daa6048864ecfca7434edc0e44035fca3d7d8ab6d273e543ed5cbca2147a",
+    "idea_name": "mesmerizing-salmon-18",
+    "idea_parents": "effulgent-newt-48",
+    "objective": "macro_recall",
+    "origin": "study",
+    "search_space": "dataset=mitbih | kernel_size=9 | width=32 | depth=4 | downsample=pool | norm=none | sigma=0 | dropout=0 | parallel=false | fold=false | skip=true | excite=false | state=true | gate=true | neighbours=true | spike=true | timing=true | twostep=true | class_weight=1 | lr=1e-3 | epochs=8",
+    "searched_axes": "",
+    "space_is_default": false,
+    "study": "wai-two-step-branches"
+   },
+   "direction": "maximize"
+  },
+  "value": 0.6525689878035981
+ },
+ "schema": "mads-run/2",
+ "student": "Cloudy1055",
+ "submitted_at": "2026-11-29T13:27:24Z"
+}
