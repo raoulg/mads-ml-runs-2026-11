@@ -1,0 +1,113 @@
+{
+ "code": {
+  "commit": "b80a428cf711157bac17daa958d600fdb2488143",
+  "dirty": true,
+  "remote": "https://github.com/raoulg/MADS-MachineLearning-course"
+ },
+ "lesson": 2,
+ "run": {
+  "artifacts": {},
+  "attrs": {
+   "accuracy_std": 0.0,
+   "confusion": {
+    "classes": [
+     "N",
+     "S",
+     "V"
+    ],
+    "counts": [
+     [
+      10423,
+      114,
+      447
+     ],
+     [
+      251,
+      8,
+      123
+     ],
+     [
+      393,
+      4,
+      614
+     ]
+    ]
+   },
+   "dataset": "mitbih",
+   "macro_recall_std": 0.0,
+   "metrics": {
+    "accuracy": 0.89238,
+    "f1": {
+     "N": 0.94535,
+     "S": 0.0315,
+     "V": 0.55945
+    },
+    "macro_recall": 0.52573,
+    "precision": {
+     "N": 0.94181,
+     "S": 0.06349,
+     "V": 0.51858
+    },
+    "recall": {
+     "N": 0.94893,
+     "S": 0.02094,
+     "V": 0.60732
+    }
+   },
+   "metrics_std": {
+    "accuracy": 0.0,
+    "f1": {
+     "N": 0.0,
+     "S": 0.0,
+     "V": 0.0
+    },
+    "macro_recall": 0.0,
+    "precision": {
+     "N": 0.0,
+     "S": 0.0,
+     "V": 0.0
+    },
+    "recall": {
+     "N": 0.0,
+     "S": 0.0,
+     "V": 0.0
+    }
+   },
+   "n_repeats": 1,
+   "name": "1-nearest-neighbour",
+   "role": "baseline",
+   "run_id": "0545c7693ca44b10a6c7d5212757f66b",
+   "session": "2026-11-26 23:42:55",
+   "train_seconds": 0.0
+  },
+  "distributions": {},
+  "end_time": 1795732992595,
+  "experiment": "lesson2-notebook-runs",
+  "intermediate": [
+   {
+    "step": 0,
+    "value": 0.5257292013861815
+   }
+  ],
+  "params": {},
+  "run_id": "0545c7693ca44b10a6c7d5212757f66b",
+  "run_name": "1-nearest-neighbour",
+  "start_time": 1795732992538,
+  "status": "COMPLETE",
+  "study": {
+   "attrs": {
+    "idea": "lesson 2 as handed out",
+    "idea_author": "course",
+    "idea_id": "8adfe3f5179d2b0b66a7019536326491b4b598e688d1822c09b192f1ce575c74",
+    "idea_name": "mesmerizing-wildcat-27",
+    "idea_parents": "",
+    "objective": "macro_recall"
+   },
+   "direction": "maximize"
+  },
+  "value": 0.5257292013861815
+ },
+ "schema": "mads-run/2",
+ "student": "patrick-wong-lun-hing",
+ "submitted_at": "2026-11-29T07:12:24Z"
+}

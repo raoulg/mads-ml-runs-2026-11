@@ -1,0 +1,715 @@
+{
+ "code": {
+  "commit": "b80a428cf711157bac17daa958d600fdb2488143",
+  "dirty": true,
+  "remote": "https://github.com/raoulg/MADS-MachineLearning-course"
+ },
+ "lesson": 2,
+ "run": {
+  "artifacts": {
+   "architecture.json": {
+    "input_shape": [
+     2,
+     187,
+     1
+    ],
+    "layers": [
+     {
+      "depth": 0,
+      "input_shape": [
+       2,
+       187,
+       1
+      ],
+      "leaf": false,
+      "name": "Beats",
+      "output_shape": [
+       2,
+       3
+      ],
+      "params": null,
+      "type": "Beats"
+     },
+     {
+      "depth": 1,
+      "input_shape": [
+       2,
+       187,
+       1
+      ],
+      "leaf": true,
+      "name": "noise",
+      "output_shape": [
+       2,
+       187,
+       1
+      ],
+      "params": 0,
+      "type": "GaussianNoise"
+     },
+     {
+      "depth": 1,
+      "input_shape": [
+       2,
+       187,
+       1
+      ],
+      "leaf": false,
+      "name": "narrow",
+      "output_shape": [
+       2,
+       187,
+       81
+      ],
+      "params": null,
+      "type": "Conv1D"
+     },
+     {
+      "depth": 2,
+      "input_shape": [
+       2,
+       1,
+       187
+      ],
+      "leaf": true,
+      "name": "conv",
+      "output_shape": [
+       2,
+       81,
+       187
+      ],
+      "params": 810,
+      "type": "Conv1d"
+     },
+     {
+      "depth": 2,
+      "input_shape": [
+       2,
+       187,
+       81
+      ],
+      "leaf": false,
+      "name": "0",
+      "output_shape": [
+       2,
+       187,
+       81
+      ],
+      "params": null,
+      "type": "Sequential"
+     },
+     {
+      "depth": 3,
+      "input_shape": [
+       2,
+       187,
+       81
+      ],
+      "leaf": false,
+      "name": "0",
+      "output_shape": [
+       2,
+       187,
+       81
+      ],
+      "params": null,
+      "type": "Conv1D"
+     },
+     {
+      "depth": 4,
+      "input_shape": [
+       2,
+       81,
+       187
+      ],
+      "leaf": true,
+      "name": "conv",
+      "output_shape": [
+       2,
+       81,
+       187
+      ],
+      "params": 59130,
+      "type": "Conv1d"
+     },
+     {
+      "depth": 3,
+      "input_shape": [
+       2,
+       187,
+       81
+      ],
+      "leaf": true,
+      "name": "1",
+      "output_shape": [
+       2,
+       187,
+       81
+      ],
+      "params": 0,
+      "type": "GELU"
+     },
+     {
+      "depth": 2,
+      "input_shape": [
+       2,
+       187,
+       81
+      ],
+      "leaf": false,
+      "name": "0",
+      "output_shape": [
+       2,
+       93,
+       81
+      ],
+      "params": null,
+      "type": "Pool1D"
+     },
+     {
+      "depth": 3,
+      "input_shape": [
+       2,
+       81,
+       187
+      ],
+      "leaf": true,
+      "name": "pool",
+      "output_shape": [
+       2,
+       81,
+       93
+      ],
+      "params": 0,
+      "type": "MaxPool1d"
+     },
+     {
+      "depth": 2,
+      "input_shape": [
+       2,
+       93,
+       81
+      ],
+      "leaf": false,
+      "name": "1",
+      "output_shape": [
+       2,
+       93,
+       81
+      ],
+      "params": null,
+      "type": "Sequential"
+     },
+     {
+      "depth": 3,
+      "input_shape": [
+       2,
+       93,
+       81
+      ],
+      "leaf": false,
+      "name": "0",
+      "output_shape": [
+       2,
+       93,
+       81
+      ],
+      "params": null,
+      "type": "Conv1D"
+     },
+     {
+      "depth": 4,
+      "input_shape": [
+       2,
+       81,
+       93
+      ],
+      "leaf": true,
+      "name": "conv",
+      "output_shape": [
+       2,
+       81,
+       93
+      ],
+      "params": 59130,
+      "type": "Conv1d"
+     },
+     {
+      "depth": 3,
+      "input_shape": [
+       2,
+       93,
+       81
+      ],
+      "leaf": true,
+      "name": "1",
+      "output_shape": [
+       2,
+       93,
+       81
+      ],
+      "params": 0,
+      "type": "GELU"
+     },
+     {
+      "depth": 2,
+      "input_shape": [
+       2,
+       93,
+       81
+      ],
+      "leaf": false,
+      "name": "1",
+      "output_shape": [
+       2,
+       46,
+       81
+      ],
+      "params": null,
+      "type": "Pool1D"
+     },
+     {
+      "depth": 3,
+      "input_shape": [
+       2,
+       81,
+       93
+      ],
+      "leaf": true,
+      "name": "pool",
+      "output_shape": [
+       2,
+       81,
+       46
+      ],
+      "params": 0,
+      "type": "MaxPool1d"
+     },
+     {
+      "depth": 2,
+      "input_shape": [
+       2,
+       46,
+       81
+      ],
+      "leaf": false,
+      "name": "2",
+      "output_shape": [
+       2,
+       46,
+       81
+      ],
+      "params": null,
+      "type": "Sequential"
+     },
+     {
+      "depth": 3,
+      "input_shape": [
+       2,
+       46,
+       81
+      ],
+      "leaf": false,
+      "name": "0",
+      "output_shape": [
+       2,
+       46,
+       81
+      ],
+      "params": null,
+      "type": "Conv1D"
+     },
+     {
+      "depth": 4,
+      "input_shape": [
+       2,
+       81,
+       46
+      ],
+      "leaf": true,
+      "name": "conv",
+      "output_shape": [
+       2,
+       81,
+       46
+      ],
+      "params": 59130,
+      "type": "Conv1d"
+     },
+     {
+      "depth": 3,
+      "input_shape": [
+       2,
+       46,
+       81
+      ],
+      "leaf": true,
+      "name": "1",
+      "output_shape": [
+       2,
+       46,
+       81
+      ],
+      "params": 0,
+      "type": "GELU"
+     },
+     {
+      "depth": 2,
+      "input_shape": [
+       2,
+       46,
+       81
+      ],
+      "leaf": false,
+      "name": "2",
+      "output_shape": [
+       2,
+       23,
+       81
+      ],
+      "params": null,
+      "type": "Pool1D"
+     },
+     {
+      "depth": 3,
+      "input_shape": [
+       2,
+       81,
+       46
+      ],
+      "leaf": true,
+      "name": "pool",
+      "output_shape": [
+       2,
+       81,
+       23
+      ],
+      "params": 0,
+      "type": "MaxPool1d"
+     },
+     {
+      "depth": 1,
+      "input_shape": [
+       2,
+       23,
+       81
+      ],
+      "leaf": false,
+      "name": "gating",
+      "output_shape": [
+       2,
+       23,
+       81
+      ],
+      "params": null,
+      "type": "Gate"
+     },
+     {
+      "depth": 2,
+      "input_shape": [
+       2,
+       23,
+       81
+      ],
+      "leaf": true,
+      "name": "project",
+      "output_shape": [
+       2,
+       23,
+       81
+      ],
+      "params": 6642,
+      "type": "Linear"
+     },
+     {
+      "depth": 1,
+      "input_shape": [
+       2,
+       1863
+      ],
+      "leaf": true,
+      "name": "drop",
+      "output_shape": [
+       2,
+       1863
+      ],
+      "params": 0,
+      "type": "Dropout"
+     },
+     {
+      "depth": 1,
+      "input_shape": [
+       2,
+       1863
+      ],
+      "leaf": true,
+      "name": "classifier",
+      "output_shape": [
+       2,
+       3
+      ],
+      "params": 5592,
+      "type": "Linear"
+     }
+    ],
+    "n_params": 190434,
+    "n_trainable": 190434,
+    "output_shape": [
+     2,
+     3
+    ],
+    "signature": "GaussianNoise > Conv1d(187->187) > Conv1d(187->187) > GELU > MaxPool1d > Conv1d(93->93) > GELU > MaxPool1d > Conv1d(46->46) > GELU > MaxPool1d > Linear(81->81) > Dropout > Linear(1863->3)",
+    "summary": "===================================================================================================================\nLayer (type:depth-idx)                   Input Shape               Output Shape              Param #\n===================================================================================================================\nBeats                                    [2, 187, 1]               [2, 3]                    --\n\u251c\u2500GaussianNoise: 1-1                     [2, 187, 1]               [2, 187, 1]               --\n\u251c\u2500Conv1D: 1-2                            [2, 187, 1]               [2, 187, 81]              --\n\u2502    \u2514\u2500Conv1d: 2-1                       [2, 1, 187]               [2, 81, 187]              810\n\u251c\u2500ModuleList: 1-7                        --                        --                        (recursive)\n\u2502    \u2514\u2500Sequential: 2-2                   [2, 187, 81]              [2, 187, 81]              --\n\u2502    \u2502    \u2514\u2500Conv1D: 3-1                  [2, 187, 81]              [2, 187, 81]              --\n\u2502    \u2502    \u2502    \u2514\u2500Conv1d: 4-1             [2, 81, 187]              [2, 81, 187]              59,130\n\u2502    \u2502    \u2514\u2500GELU: 3-2                    [2, 187, 81]              [2, 187, 81]              --\n\u251c\u2500ModuleList: 1-8                        --                        --                        --\n\u2502    \u2514\u2500Pool1D: 2-3                       [2, 187, 81]              [2, 93, 81]               --\n\u2502    \u2502    \u2514\u2500MaxPool1d: 3-3               [2, 81, 187]              [2, 81, 93]               --\n\u251c\u2500ModuleList: 1-7                        --                        --                        (recursive)\n\u2502    \u2514\u2500Sequential: 2-4                   [2, 93, 81]               [2, 93, 81]               --\n\u2502    \u2502    \u2514\u2500Conv1D: 3-4                  [2, 93, 81]               [2, 93, 81]               --\n\u2502    \u2502    \u2502    \u2514\u2500Conv1d: 4-2             [2, 81, 93]               [2, 81, 93]               59,130\n\u2502    \u2502    \u2514\u2500GELU: 3-5                    [2, 93, 81]               [2, 93, 81]               --\n\u251c\u2500ModuleList: 1-8                        --                        --                        --\n\u2502    \u2514\u2500Pool1D: 2-5                       [2, 93, 81]               [2, 46, 81]               --\n\u2502    \u2502    \u2514\u2500MaxPool1d: 3-6               [2, 81, 93]               [2, 81, 46]               --\n\u251c\u2500ModuleList: 1-7                        --                        --                        (recursive)\n\u2502    \u2514\u2500Sequential: 2-6                   [2, 46, 81]               [2, 46, 81]               --\n\u2502    \u2502    \u2514\u2500Conv1D: 3-7                  [2, 46, 81]               [2, 46, 81]               --\n\u2502    \u2502    \u2502    \u2514\u2500Conv1d: 4-3             [2, 81, 46]               [2, 81, 46]               59,130\n\u2502    \u2502    \u2514\u2500GELU: 3-8                    [2, 46, 81]               [2, 46, 81]               --\n\u251c\u2500ModuleList: 1-8                        --                        --                        --\n\u2502    \u2514\u2500Pool1D: 2-7                       [2, 46, 81]               [2, 23, 81]               --\n\u2502    \u2502    \u2514\u2500MaxPool1d: 3-9               [2, 81, 46]               [2, 81, 23]               --\n\u251c\u2500Gate: 1-9                              [2, 23, 81]               [2, 23, 81]               --\n\u2502    \u2514\u2500Linear: 2-8                       [2, 23, 81]               [2, 23, 81]               6,642\n\u251c\u2500Dropout: 1-10                          [2, 1863]                 [2, 1863]                 --\n\u251c\u2500Linear: 1-11                           [2, 1863]                 [2, 3]                    5,592\n===================================================================================================================\nTotal params: 190,434\nTrainable params: 190,434\nNon-trainable params: 0\nTotal mult-adds (Units.MEGABYTES): 38.88\n===================================================================================================================\nInput size (MB): 0.00\nForward/backward pass size (MB): 0.69\nParams size (MB): 0.76\nEstimated Total Size (MB): 1.46\n==================================================================================================================="
+   }
+  },
+  "attrs": {
+   "accuracy": [
+    0.91557,
+    0.91096,
+    0.90595,
+    0.93569,
+    0.92866,
+    0.93205,
+    0.9167,
+    0.93367
+   ],
+   "architecture": "GaussianNoise > Conv1d(187->187) > Conv1d(187->187) > GELU > MaxPool1d > Conv1d(93->93) > GELU > MaxPool1d > Conv1d(46->46) > GELU > MaxPool1d > Linear(81->81) > Dropout > Linear(1863->3)",
+   "channels": 1,
+   "class_weight": 0.0,
+   "config": {
+    "class_weight": 0.0,
+    "dataset": "mitbih",
+    "depth": 3,
+    "downsample": "pool",
+    "epochs": 8,
+    "excite": false,
+    "fold": false,
+    "gate": true,
+    "kernel_size": 9,
+    "lr": 0.0009433040229066574,
+    "parallel": false,
+    "skip": true,
+    "state": false,
+    "width": 81
+   },
+   "confusion": {
+    "classes": [
+     "N",
+     "S",
+     "V"
+    ],
+    "counts": [
+     [
+      10854,
+      59,
+      71
+     ],
+     [
+      281,
+      9,
+      92
+     ],
+     [
+      314,
+      4,
+      693
+     ]
+    ]
+   },
+   "dataset": "mitbih",
+   "epochs": 8,
+   "excite": false,
+   "fold": false,
+   "macro_recall": [
+    0.48336,
+    0.55879,
+    0.55238,
+    0.58652,
+    0.57101,
+    0.55084,
+    0.56171,
+    0.56573
+   ],
+   "metrics": {
+    "accuracy": 0.93367,
+    "f1": {
+     "N": 0.96768,
+     "S": 0.03965,
+     "V": 0.74237
+    },
+    "macro_recall": 0.56573,
+    "precision": {
+     "N": 0.94803,
+     "S": 0.125,
+     "V": 0.80958
+    },
+    "recall": {
+     "N": 0.98816,
+     "S": 0.02356,
+     "V": 0.68546
+    }
+   },
+   "n_params": 190434,
+   "parallel": false,
+   "role": "trial",
+   "run_id": "a0a9629b8b9c4e259d5ba2d9d19aa40f",
+   "session": "2026-11-26 23:42:55",
+   "state": false,
+   "steps": 187,
+   "test_loss": [
+    0.38566,
+    0.55338,
+    0.495,
+    0.48899,
+    0.50198,
+    0.49777,
+    0.52845,
+    0.52088
+   ],
+   "train_loss": [
+    0.12338,
+    0.04196,
+    0.03287,
+    0.02697,
+    0.02314,
+    0.02085,
+    0.01821,
+    0.01562
+   ],
+   "train_seconds": 357.07
+  },
+  "distributions": {
+   "depth": {
+    "attributes": {
+     "high": 5,
+     "log": false,
+     "low": 1,
+     "step": 1
+    },
+    "name": "IntDistribution"
+   },
+   "downsample": {
+    "attributes": {
+     "choices": [
+      "pool",
+      "stride"
+     ]
+    },
+    "name": "CategoricalDistribution"
+   },
+   "gate": {
+    "attributes": {
+     "choices": [
+      false,
+      true
+     ]
+    },
+    "name": "CategoricalDistribution"
+   },
+   "kernel_size": {
+    "attributes": {
+     "choices": [
+      3,
+      5,
+      9
+     ]
+    },
+    "name": "CategoricalDistribution"
+   },
+   "lr": {
+    "attributes": {
+     "high": 0.003,
+     "log": true,
+     "low": 0.0003,
+     "step": null
+    },
+    "name": "FloatDistribution"
+   },
+   "skip": {
+    "attributes": {
+     "choices": [
+      false,
+      true
+     ]
+    },
+    "name": "CategoricalDistribution"
+   },
+   "width": {
+    "attributes": {
+     "high": 128,
+     "log": true,
+     "low": 8,
+     "step": 1
+    },
+    "name": "IntDistribution"
+   }
+  },
+  "end_time": 1795733864022,
+  "experiment": "lesson2-notebook",
+  "intermediate": [
+   {
+    "step": 0,
+    "value": 0.4833600340228033
+   },
+   {
+    "step": 1,
+    "value": 0.5587889083095952
+   },
+   {
+    "step": 2,
+    "value": 0.5523814022675282
+   },
+   {
+    "step": 3,
+    "value": 0.5865237750002806
+   },
+   {
+    "step": 4,
+    "value": 0.5710111173180579
+   },
+   {
+    "step": 5,
+    "value": 0.5508434724641763
+   },
+   {
+    "step": 6,
+    "value": 0.5617146295588692
+   },
+   {
+    "step": 7,
+    "value": 0.5657282510452992
+   }
+  ],
+  "params": {
+   "depth": 3,
+   "downsample": "pool",
+   "gate": true,
+   "kernel_size": 9,
+   "lr": 0.0009433040229066574,
+   "skip": true,
+   "width": 81
+  },
+  "run_id": "a0a9629b8b9c4e259d5ba2d9d19aa40f",
+  "run_name": "trial-03",
+  "start_time": 1795733421640,
+  "status": "COMPLETE",
+  "study": {
+   "attrs": {
+    "idea": "lesson 2 as handed out",
+    "idea_author": "course",
+    "idea_id": "8adfe3f5179d2b0b66a7019536326491b4b598e688d1822c09b192f1ce575c74",
+    "idea_name": "mesmerizing-wildcat-27",
+    "idea_parents": "",
+    "objective": "macro_recall",
+    "origin": "notebook",
+    "search_space": "dataset=mitbih | kernel_size in {3,5,9} | width ~ logint(8, 128) | depth ~ int(1, 5) | downsample in {pool,stride} | skip in {false,true} | gate in {false,true} | parallel=false | fold=false | excite=false | state=false | class_weight=0 | lr ~ logU(3e-4, 3e-3) | epochs=8",
+    "searched_axes": "depth,downsample,gate,kernel_size,lr,skip,width"
+   },
+   "direction": "maximize"
+  },
+  "value": 0.5657282510452992
+ },
+ "schema": "mads-run/2",
+ "student": "patrick-wong-lun-hing",
+ "submitted_at": "2026-11-29T07:12:24Z"
+}
