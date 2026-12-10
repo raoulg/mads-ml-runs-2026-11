@@ -1,0 +1,731 @@
+{
+ "code": {
+  "commit": "a7bb8b0ebdd6dffa35737be9356cdc0e6d7a0783",
+  "dirty": true,
+  "remote": "https://github.com/raoulg/MADS-MachineLearning-course.git"
+ },
+ "lesson": 4,
+ "run": {
+  "artifacts": {
+   "architecture.json": {
+    "flops_per_image": 3033728,
+    "graph": {
+     "edges": [
+      {
+       "source": 0,
+       "target": 2
+      },
+      {
+       "source": 2,
+       "target": 3
+      },
+      {
+       "source": 3,
+       "target": 4
+      },
+      {
+       "source": 4,
+       "target": 5
+      },
+      {
+       "source": 5,
+       "target": 6
+      }
+     ],
+     "nodes": [
+      {
+       "attrs": {
+        "padded": true,
+        "stream": 0
+       },
+       "id": 0,
+       "input_shapes": [],
+       "kind": "input",
+       "name": "",
+       "output_shape": [
+        2,
+        18,
+        1024
+       ],
+       "params": null
+      },
+      {
+       "attrs": {
+        "padded": true,
+        "stream": 1
+       },
+       "id": 1,
+       "input_shapes": [],
+       "kind": "input",
+       "name": "",
+       "output_shape": [
+        2,
+        18,
+        58
+       ],
+       "params": null
+      },
+      {
+       "attrs": {
+        "hidden_size": 1024,
+        "out_size": 64
+       },
+       "id": 2,
+       "input_shapes": [
+        [
+         2,
+         18,
+         1024
+        ]
+       ],
+       "kind": "Projection",
+       "name": "projection",
+       "output_shape": [
+        2,
+        18,
+        64
+       ],
+       "params": 65600
+      },
+      {
+       "attrs": {
+        "hidden_size": 64
+       },
+       "id": 3,
+       "input_shapes": [
+        [
+         2,
+         18,
+         64
+        ]
+       ],
+       "kind": "Attention",
+       "name": "mixing",
+       "output_shape": [
+        2,
+        18,
+        64
+       ],
+       "params": 16640
+      },
+      {
+       "attrs": {},
+       "id": 4,
+       "input_shapes": [
+        [
+         2,
+         18,
+         64
+        ]
+       ],
+       "kind": "MaskedMeanAggregator",
+       "name": "pooling",
+       "output_shape": [
+        2,
+        64
+       ],
+       "params": 0
+      },
+      {
+       "attrs": {
+        "hidden_size": 64,
+        "out_size": 13
+       },
+       "id": 5,
+       "input_shapes": [
+        [
+         2,
+         64
+        ]
+       ],
+       "kind": "Projection",
+       "name": "classifier",
+       "output_shape": [
+        2,
+        13
+       ],
+       "params": 845
+      },
+      {
+       "attrs": {},
+       "id": 6,
+       "input_shapes": [
+        [
+         2,
+         13
+        ]
+       ],
+       "kind": "output",
+       "name": "",
+       "output_shape": null,
+       "params": null
+      }
+     ]
+    },
+    "input_shape": [
+     [
+      2,
+      18,
+      1024
+     ],
+     [
+      2,
+      18,
+      58
+     ]
+    ],
+    "latency_us": 56.346,
+    "layers": [
+     {
+      "depth": 0,
+      "input_shape": [],
+      "leaf": false,
+      "name": "model",
+      "output_shape": [
+       2,
+       13
+      ],
+      "params": null,
+      "type": "Opinion"
+     },
+     {
+      "depth": 1,
+      "input_shape": [
+       2,
+       18,
+       1024
+      ],
+      "leaf": false,
+      "name": "projection",
+      "output_shape": [
+       2,
+       18,
+       64
+      ],
+      "params": null,
+      "type": "Projection"
+     },
+     {
+      "depth": 2,
+      "input_shape": [
+       2,
+       18,
+       1024
+      ],
+      "leaf": true,
+      "name": "proj",
+      "output_shape": [
+       2,
+       18,
+       64
+      ],
+      "params": 65600,
+      "type": "Linear"
+     },
+     {
+      "depth": 1,
+      "input_shape": [
+       2,
+       18,
+       64
+      ],
+      "leaf": false,
+      "name": "mixing",
+      "output_shape": [
+       2,
+       18,
+       64
+      ],
+      "params": null,
+      "type": "Attention"
+     },
+     {
+      "depth": 2,
+      "input_shape": [
+       2,
+       18,
+       64
+      ],
+      "leaf": true,
+      "name": "attn",
+      "output_shape": [
+       2,
+       18,
+       64
+      ],
+      "params": 16640,
+      "type": "MultiheadAttention"
+     },
+     {
+      "depth": 1,
+      "input_shape": [
+       2,
+       18,
+       64
+      ],
+      "leaf": true,
+      "name": "pooling",
+      "output_shape": [
+       2,
+       64
+      ],
+      "params": 0,
+      "type": "MaskedMeanAggregator"
+     },
+     {
+      "depth": 1,
+      "input_shape": [
+       2,
+       64
+      ],
+      "leaf": false,
+      "name": "classifier",
+      "output_shape": [
+       2,
+       13
+      ],
+      "params": null,
+      "type": "Projection"
+     },
+     {
+      "depth": 2,
+      "input_shape": [
+       2,
+       64
+      ],
+      "leaf": true,
+      "name": "proj",
+      "output_shape": [
+       2,
+       13
+      ],
+      "params": 845,
+      "type": "Linear"
+     }
+    ],
+    "n_params": 83085,
+    "n_trainable": 83085,
+    "output_shape": [
+     2,
+     13
+    ],
+    "signature": "Linear(1024->64) > MultiheadAttention(64->64) > MaskedMeanAggregator > Linear(64->13)",
+    "summary": "===================================================================================================================\nLayer (type:depth-idx)                   Input Shape               Output Shape              Param #\n===================================================================================================================\n_Unpadded                                [2, 18, 1024]             [2, 13]                   --\n\u251c\u2500Opinion: 1-1                           --                        [2, 13]                   --\n\u2502    \u2514\u2500Projection: 2-1                   [2, 18, 1024]             [2, 18, 64]               --\n\u2502    \u2502    \u2514\u2500Linear: 3-1                  [2, 18, 1024]             [2, 18, 64]               65,600\n\u2502    \u2514\u2500Attention: 2-2                    [2, 18, 64]               [2, 18, 64]               --\n\u2502    \u2502    \u2514\u2500MultiheadAttention: 3-2      [2, 18, 64]               [2, 18, 64]               16,640\n\u2502    \u2514\u2500MaskedMeanAggregator: 2-3         [2, 18, 64]               [2, 64]                   --\n\u2502    \u2514\u2500Projection: 2-4                   [2, 64]                   [2, 13]                   --\n\u2502    \u2502    \u2514\u2500Linear: 3-3                  [2, 64]                   [2, 13]                   845\n===================================================================================================================\nTotal params: 83,085\nTrainable params: 83,085\nNon-trainable params: 0\nTotal mult-adds (Units.MEGABYTES): 0.13\n===================================================================================================================\nInput size (MB): 0.16\nForward/backward pass size (MB): 0.02\nParams size (MB): 0.27\nEstimated Total Size (MB): 0.44\n==================================================================================================================="
+   }
+  },
+  "attrs": {
+   "accuracy_std": 0.0,
+   "architecture": "Linear(1024->64) > MultiheadAttention(64->64) > MaskedMeanAggregator > Linear(64->13)",
+   "confusion": {
+    "classes": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13"
+    ],
+    "counts": [
+     [
+      79,
+      8,
+      3,
+      4,
+      0,
+      0,
+      0,
+      2,
+      5,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      4,
+      58,
+      6,
+      1,
+      0,
+      1,
+      2,
+      7,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      4,
+      1,
+      32,
+      0,
+      0,
+      1,
+      1,
+      1,
+      2,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      4,
+      4,
+      2,
+      4,
+      0,
+      0,
+      0,
+      4,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0,
+      1,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      20,
+      2,
+      1,
+      3,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      1,
+      4,
+      0,
+      0,
+      3,
+      78,
+      11,
+      3,
+      0,
+      2,
+      0
+     ],
+     [
+      3,
+      5,
+      4,
+      3,
+      0,
+      0,
+      2,
+      15,
+      35,
+      4,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      6,
+      1,
+      7,
+      4,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      2,
+      0,
+      0
+     ],
+     [
+      3,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      2,
+      0,
+      0,
+      13,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "dataset": "scotus",
+   "flops_per_image": 3033728,
+   "latency_us": 56.346,
+   "macro_f1_std": 0.0,
+   "macro_recall_std": 0.0,
+   "metrics": {
+    "accuracy": 0.66,
+    "f1": {
+     "1": 0.79,
+     "10": 0.37838,
+     "11": 0.36364,
+     "12": 0.68421,
+     "13": 0.0,
+     "2": 0.7205,
+     "3": 0.7033,
+     "4": 0.22222,
+     "5": 0.66667,
+     "6": 0.0,
+     "7": 0.71429,
+     "8": 0.7027,
+     "9": 0.51852
+    },
+    "macro_f1": 0.49726,
+    "macro_recall": 0.48733,
+    "precision": {
+     "1": 0.79798,
+     "10": 0.38889,
+     "11": 0.33333,
+     "12": 0.8125,
+     "13": 0.0,
+     "2": 0.725,
+     "3": 0.65306,
+     "4": 0.23529,
+     "5": 1.0,
+     "6": 0.0,
+     "7": 0.66667,
+     "8": 0.66102,
+     "9": 0.55556
+    },
+    "recall": {
+     "1": 0.78218,
+     "10": 0.36842,
+     "11": 0.4,
+     "12": 0.59091,
+     "13": 0.0,
+     "2": 0.71605,
+     "3": 0.7619,
+     "4": 0.21053,
+     "5": 0.5,
+     "6": 0.0,
+     "7": 0.76923,
+     "8": 0.75,
+     "9": 0.48611
+    }
+   },
+   "metrics_std": {
+    "accuracy": 0.0,
+    "f1": {
+     "1": 0.0,
+     "10": 0.0,
+     "11": 0.0,
+     "12": 0.0,
+     "13": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "5": 0.0,
+     "6": 0.0,
+     "7": 0.0,
+     "8": 0.0,
+     "9": 0.0
+    },
+    "macro_f1": 0.0,
+    "macro_recall": 0.0,
+    "precision": {
+     "1": 0.0,
+     "10": 0.0,
+     "11": 0.0,
+     "12": 0.0,
+     "13": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "5": 0.0,
+     "6": 0.0,
+     "7": 0.0,
+     "8": 0.0,
+     "9": 0.0
+    },
+    "recall": {
+     "1": 0.0,
+     "10": 0.0,
+     "11": 0.0,
+     "12": 0.0,
+     "13": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "5": 0.0,
+     "6": 0.0,
+     "7": 0.0,
+     "8": 0.0,
+     "9": 0.0
+    }
+   },
+   "n_params": 83085,
+   "n_repeats": 1,
+   "name": "attention s0.25",
+   "role": "hypothesis",
+   "run_id": "6deaa8d9ebd643a385f9a5a37a73d8a9",
+   "session": "2026-12-08 19:10:21",
+   "train_seconds": 124.329
+  },
+  "distributions": {
+   "aggregate": {
+    "attributes": {
+     "choices": [
+      "mean",
+      "weighted"
+     ]
+    },
+    "name": "CategoricalDistribution"
+   },
+   "attention": {
+    "attributes": {
+     "choices": [
+      false,
+      true
+     ]
+    },
+    "name": "CategoricalDistribution"
+   },
+   "dense": {
+    "attributes": {
+     "choices": [
+      false,
+      true
+     ]
+    },
+    "name": "CategoricalDistribution"
+   },
+   "regex": {
+    "attributes": {
+     "choices": [
+      false,
+      true
+     ]
+    },
+    "name": "CategoricalDistribution"
+   }
+  },
+  "end_time": 1796753748594,
+  "experiment": "lesson4-notebook-runs",
+  "intermediate": [
+   {
+    "step": 0,
+    "value": 0.4972626684948459
+   }
+  ],
+  "params": {
+   "aggregate": "mean",
+   "attention": true,
+   "chunks_read": 18,
+   "dataset": "scotus",
+   "dense": false,
+   "dim": 1024,
+   "dropout": 0.0,
+   "epochs": 100,
+   "heads": 4,
+   "lr": 0.001,
+   "max_chunks": 234,
+   "n_patterns": 58,
+   "n_train": 1001,
+   "regex": false,
+   "share": 0.25,
+   "steps_per_epoch": 63,
+   "width": 64
+  },
+  "run_id": "6deaa8d9ebd643a385f9a5a37a73d8a9",
+  "run_name": "attention s0.25",
+  "start_time": 1796753748476,
+  "status": "COMPLETE",
+  "study": {
+   "attrs": {
+    "idea": "lesson 4 as handed out",
+    "idea_author": "course",
+    "idea_id": "b3a2045df6197b2753a952d46942d02364c4de36796f58b66f6da447d85d9dd2",
+    "idea_name": "kooky-seahorse-04",
+    "idea_parents": "",
+    "objective": "macro_f1"
+   },
+   "direction": "maximize"
+  },
+  "value": 0.4972626684948459
+ },
+ "schema": "mads-run/2",
+ "student": "jeffreyhalters-ops",
+ "submitted_at": "2026-12-10T19:49:42Z"
+}

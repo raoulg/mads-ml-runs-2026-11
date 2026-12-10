@@ -1,0 +1,558 @@
+{
+ "code": {
+  "commit": "a7bb8b0ebdd6dffa35737be9356cdc0e6d7a0783",
+  "dirty": true,
+  "remote": "https://github.com/raoulg/MADS-MachineLearning-course.git"
+ },
+ "lesson": 4,
+ "run": {
+  "artifacts": {
+   "architecture.json": {
+    "flops_per_image": 26624,
+    "graph": {
+     "edges": [
+      {
+       "source": 0,
+       "target": 2
+      },
+      {
+       "source": 2,
+       "target": 3
+      }
+     ],
+     "nodes": [
+      {
+       "attrs": {
+        "padded": true,
+        "stream": 0
+       },
+       "id": 0,
+       "input_shapes": [],
+       "kind": "input",
+       "name": "",
+       "output_shape": [
+        2,
+        18,
+        1024
+       ],
+       "params": null
+      },
+      {
+       "attrs": {
+        "padded": true,
+        "stream": 1
+       },
+       "id": 1,
+       "input_shapes": [],
+       "kind": "input",
+       "name": "",
+       "output_shape": [
+        2,
+        18,
+        58
+       ],
+       "params": null
+      },
+      {
+       "attrs": {
+        "in_features": 1024,
+        "out_features": 13
+       },
+       "id": 2,
+       "input_shapes": [
+        [
+         2,
+         1024
+        ]
+       ],
+       "kind": "Linear",
+       "name": "linear",
+       "output_shape": [
+        2,
+        13
+       ],
+       "params": 13325
+      },
+      {
+       "attrs": {},
+       "id": 3,
+       "input_shapes": [
+        [
+         2,
+         13
+        ]
+       ],
+       "kind": "output",
+       "name": "",
+       "output_shape": null,
+       "params": null
+      }
+     ]
+    },
+    "input_shape": [
+     [
+      2,
+      18,
+      1024
+     ],
+     [
+      2,
+      18,
+      58
+     ]
+    ],
+    "latency_us": 34.972,
+    "layers": [
+     {
+      "depth": 0,
+      "input_shape": [],
+      "leaf": false,
+      "name": "model",
+      "output_shape": [
+       2,
+       13
+      ],
+      "params": null,
+      "type": "Linear"
+     },
+     {
+      "depth": 1,
+      "input_shape": [
+       2,
+       1024
+      ],
+      "leaf": true,
+      "name": "linear",
+      "output_shape": [
+       2,
+       13
+      ],
+      "params": 13325,
+      "type": "Linear"
+     }
+    ],
+    "n_params": 13325,
+    "n_trainable": 13325,
+    "output_shape": [
+     2,
+     13
+    ],
+    "signature": "Linear(1024->13)",
+    "summary": "===================================================================================================================\nLayer (type:depth-idx)                   Input Shape               Output Shape              Param #\n===================================================================================================================\n_Unpadded                                [2, 18, 1024]             [2, 13]                   --\n\u251c\u2500Linear: 1-1                            --                        [2, 13]                   --\n\u2502    \u2514\u2500Linear: 2-1                       [2, 1024]                 [2, 13]                   13,325\n===================================================================================================================\nTotal params: 13,325\nTrainable params: 13,325\nNon-trainable params: 0\nTotal mult-adds (Units.MEGABYTES): 0.03\n===================================================================================================================\nInput size (MB): 0.16\nForward/backward pass size (MB): 0.00\nParams size (MB): 0.05\nEstimated Total Size (MB): 0.21\n==================================================================================================================="
+   }
+  },
+  "attrs": {
+   "accuracy_std": 0.0,
+   "architecture": "Linear(1024->13)",
+   "confusion": {
+    "classes": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13"
+    ],
+    "counts": [
+     [
+      90,
+      2,
+      0,
+      2,
+      0,
+      0,
+      0,
+      1,
+      5,
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      2,
+      61,
+      6,
+      3,
+      0,
+      1,
+      1,
+      4,
+      3,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      37,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      4,
+      3,
+      1,
+      6,
+      0,
+      0,
+      0,
+      4,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      23,
+      0,
+      1,
+      2,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      87,
+      8,
+      4,
+      0,
+      1,
+      0
+     ],
+     [
+      2,
+      5,
+      2,
+      1,
+      2,
+      0,
+      1,
+      14,
+      42,
+      1,
+      0,
+      2,
+      0
+     ],
+     [
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      4,
+      0,
+      13,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      4,
+      0,
+      0
+     ],
+     [
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      16,
+      0
+     ],
+     [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "dataset": "scotus",
+   "flops_per_image": 26624,
+   "latency_us": 34.972,
+   "macro_f1_std": 0.0,
+   "macro_recall_std": 0.0,
+   "metrics": {
+    "accuracy": 0.768,
+    "f1": {
+     "1": 0.8867,
+     "10": 0.66667,
+     "11": 0.88889,
+     "12": 0.7619,
+     "13": 0.0,
+     "2": 0.77707,
+     "3": 0.81319,
+     "4": 0.36364,
+     "5": 0.8,
+     "6": 0.33333,
+     "7": 0.88462,
+     "8": 0.79091,
+     "9": 0.61314
+    },
+    "macro_f1": 0.66,
+    "macro_recall": 0.66207,
+    "precision": {
+     "1": 0.88235,
+     "10": 0.65,
+     "11": 1.0,
+     "12": 0.8,
+     "13": 0.0,
+     "2": 0.80263,
+     "3": 0.7551,
+     "4": 0.42857,
+     "5": 0.66667,
+     "6": 0.5,
+     "7": 0.88462,
+     "8": 0.75,
+     "9": 0.64615
+    },
+    "recall": {
+     "1": 0.89109,
+     "10": 0.68421,
+     "11": 0.8,
+     "12": 0.72727,
+     "13": 0.0,
+     "2": 0.75309,
+     "3": 0.88095,
+     "4": 0.31579,
+     "5": 1.0,
+     "6": 0.25,
+     "7": 0.88462,
+     "8": 0.83654,
+     "9": 0.58333
+    }
+   },
+   "metrics_std": {
+    "accuracy": 0.0,
+    "f1": {
+     "1": 0.0,
+     "10": 0.0,
+     "11": 0.0,
+     "12": 0.0,
+     "13": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "5": 0.0,
+     "6": 0.0,
+     "7": 0.0,
+     "8": 0.0,
+     "9": 0.0
+    },
+    "macro_f1": 0.0,
+    "macro_recall": 0.0,
+    "precision": {
+     "1": 0.0,
+     "10": 0.0,
+     "11": 0.0,
+     "12": 0.0,
+     "13": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "5": 0.0,
+     "6": 0.0,
+     "7": 0.0,
+     "8": 0.0,
+     "9": 0.0
+    },
+    "recall": {
+     "1": 0.0,
+     "10": 0.0,
+     "11": 0.0,
+     "12": 0.0,
+     "13": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "5": 0.0,
+     "6": 0.0,
+     "7": 0.0,
+     "8": 0.0,
+     "9": 0.0
+    }
+   },
+   "n_params": 13325,
+   "n_repeats": 1,
+   "name": "linear",
+   "role": "baseline",
+   "run_id": "ec0e23b250934e308ca9174a308e895a",
+   "session": "2026-12-08 19:10:21",
+   "train_seconds": 16.931
+  },
+  "distributions": {
+   "aggregate": {
+    "attributes": {
+     "choices": [
+      "mean",
+      "weighted"
+     ]
+    },
+    "name": "CategoricalDistribution"
+   },
+   "attention": {
+    "attributes": {
+     "choices": [
+      false,
+      true
+     ]
+    },
+    "name": "CategoricalDistribution"
+   },
+   "dense": {
+    "attributes": {
+     "choices": [
+      false,
+      true
+     ]
+    },
+    "name": "CategoricalDistribution"
+   },
+   "regex": {
+    "attributes": {
+     "choices": [
+      false,
+      true
+     ]
+    },
+    "name": "CategoricalDistribution"
+   }
+  },
+  "end_time": 1796753465170,
+  "experiment": "lesson4-notebook-runs",
+  "intermediate": [
+   {
+    "step": 0,
+    "value": 0.6600038123350862
+   }
+  ],
+  "params": {
+   "aggregate": "mean",
+   "attention": false,
+   "chunks_read": 18,
+   "dataset": "scotus",
+   "dense": false,
+   "dim": 1024,
+   "dropout": 0.0,
+   "epochs": 100,
+   "lr": 0.001,
+   "max_chunks": 234,
+   "n_patterns": 58,
+   "n_train": 4000,
+   "regex": false,
+   "share": 1.0,
+   "steps_per_epoch": 63,
+   "width": 0
+  },
+  "run_id": "ec0e23b250934e308ca9174a308e895a",
+  "run_name": "linear",
+  "start_time": 1796753464845,
+  "status": "COMPLETE",
+  "study": {
+   "attrs": {
+    "idea": "lesson 4 as handed out",
+    "idea_author": "course",
+    "idea_id": "b3a2045df6197b2753a952d46942d02364c4de36796f58b66f6da447d85d9dd2",
+    "idea_name": "kooky-seahorse-04",
+    "idea_parents": "",
+    "objective": "macro_f1"
+   },
+   "direction": "maximize"
+  },
+  "value": 0.6600038123350862
+ },
+ "schema": "mads-run/2",
+ "student": "jeffreyhalters-ops",
+ "submitted_at": "2026-12-10T19:49:42Z"
+}
