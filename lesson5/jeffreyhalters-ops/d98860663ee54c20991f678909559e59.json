@@ -1,0 +1,1267 @@
+{
+ "code": {
+  "commit": "9f460ce6014dea38458f066aec728d27aef7665b",
+  "dirty": true,
+  "remote": "https://github.com/raoulg/MADS-MachineLearning-course.git"
+ },
+ "lesson": 5,
+ "run": {
+  "artifacts": {
+   "architecture.json": {
+    "flops_per_image": 1010966016,
+    "graph": {
+     "edges": [
+      {
+       "source": 0,
+       "target": 1
+      },
+      {
+       "source": 1,
+       "target": 2
+      },
+      {
+       "source": 1,
+       "target": 3
+      },
+      {
+       "source": 1,
+       "target": 4
+      },
+      {
+       "source": 2,
+       "target": 5
+      },
+      {
+       "source": 3,
+       "target": 5
+      },
+      {
+       "source": 4,
+       "target": 5
+      },
+      {
+       "source": 5,
+       "target": 6
+      },
+      {
+       "source": 6,
+       "target": 7
+      },
+      {
+       "source": 7,
+       "target": 8
+      },
+      {
+       "source": 8,
+       "target": 9
+      },
+      {
+       "source": 0,
+       "target": 9
+      },
+      {
+       "source": 9,
+       "target": 10
+      },
+      {
+       "source": 10,
+       "target": 11
+      },
+      {
+       "source": 11,
+       "target": 12
+      },
+      {
+       "source": 12,
+       "target": 13
+      },
+      {
+       "source": 13,
+       "target": 14
+      },
+      {
+       "source": 14,
+       "target": 15
+      },
+      {
+       "source": 15,
+       "target": 16
+      },
+      {
+       "source": 9,
+       "target": 16
+      },
+      {
+       "source": 16,
+       "target": 17
+      },
+      {
+       "source": 17,
+       "target": 18
+      },
+      {
+       "source": 18,
+       "target": 19
+      }
+     ],
+     "nodes": [
+      {
+       "attrs": {},
+       "id": 0,
+       "input_shapes": [],
+       "kind": "input",
+       "name": "",
+       "output_shape": [
+        2,
+        257,
+        384
+       ],
+       "params": null
+      },
+      {
+       "attrs": {},
+       "id": 1,
+       "input_shapes": [
+        [
+         2,
+         257,
+         384
+        ]
+       ],
+       "kind": "LayerNorm",
+       "name": "encoder.components.0.module.block.norm1",
+       "output_shape": [
+        2,
+        257,
+        384
+       ],
+       "params": 768
+      },
+      {
+       "attrs": {
+        "in_features": 384,
+        "out_features": 384
+       },
+       "id": 2,
+       "input_shapes": [
+        [
+         2,
+         257,
+         384
+        ]
+       ],
+       "kind": "Linear",
+       "name": "encoder.components.0.module.block.attention.q_proj",
+       "output_shape": [
+        2,
+        257,
+        384
+       ],
+       "params": 147840
+      },
+      {
+       "attrs": {
+        "in_features": 384,
+        "out_features": 384
+       },
+       "id": 3,
+       "input_shapes": [
+        [
+         2,
+         257,
+         384
+        ]
+       ],
+       "kind": "Linear",
+       "name": "encoder.components.0.module.block.attention.k_proj",
+       "output_shape": [
+        2,
+        257,
+        384
+       ],
+       "params": 147840
+      },
+      {
+       "attrs": {
+        "in_features": 384,
+        "out_features": 384
+       },
+       "id": 4,
+       "input_shapes": [
+        [
+         2,
+         257,
+         384
+        ]
+       ],
+       "kind": "Linear",
+       "name": "encoder.components.0.module.block.attention.v_proj",
+       "output_shape": [
+        2,
+        257,
+        384
+       ],
+       "params": 147840
+      },
+      {
+       "attrs": {},
+       "id": 5,
+       "input_shapes": [
+        [
+         2,
+         6,
+         257,
+         64
+        ],
+        [
+         2,
+         6,
+         257,
+         64
+        ],
+        [
+         2,
+         6,
+         257,
+         64
+        ]
+       ],
+       "kind": "scaled_dot_product_attention",
+       "name": "",
+       "output_shape": [
+        2,
+        6,
+        257,
+        64
+       ],
+       "params": null
+      },
+      {
+       "attrs": {
+        "in_features": 384,
+        "out_features": 384
+       },
+       "id": 6,
+       "input_shapes": [
+        [
+         2,
+         257,
+         384
+        ]
+       ],
+       "kind": "Linear",
+       "name": "encoder.components.0.module.block.attention.o_proj",
+       "output_shape": [
+        2,
+        257,
+        384
+       ],
+       "params": 147840
+      },
+      {
+       "attrs": {},
+       "id": 7,
+       "input_shapes": [
+        [
+         2,
+         257,
+         384
+        ]
+       ],
+       "kind": "Dinov2LayerScale",
+       "name": "encoder.components.0.module.block.layer_scale1",
+       "output_shape": [
+        2,
+        257,
+        384
+       ],
+       "params": 384
+      },
+      {
+       "attrs": {},
+       "id": 8,
+       "input_shapes": [
+        [
+         2,
+         257,
+         384
+        ]
+       ],
+       "kind": "Identity",
+       "name": "encoder.components.0.module.block.drop_path",
+       "output_shape": [
+        2,
+        257,
+        384
+       ],
+       "params": 0
+      },
+      {
+       "attrs": {},
+       "id": 9,
+       "input_shapes": [
+        [
+         2,
+         257,
+         384
+        ],
+        [
+         2,
+         257,
+         384
+        ]
+       ],
+       "kind": "add",
+       "name": "",
+       "output_shape": [
+        2,
+        257,
+        384
+       ],
+       "params": null
+      },
+      {
+       "attrs": {},
+       "id": 10,
+       "input_shapes": [
+        [
+         2,
+         257,
+         384
+        ]
+       ],
+       "kind": "LayerNorm",
+       "name": "encoder.components.0.module.block.norm2",
+       "output_shape": [
+        2,
+        257,
+        384
+       ],
+       "params": 768
+      },
+      {
+       "attrs": {
+        "in_features": 384,
+        "out_features": 1536
+       },
+       "id": 11,
+       "input_shapes": [
+        [
+         2,
+         257,
+         384
+        ]
+       ],
+       "kind": "Linear",
+       "name": "encoder.components.0.module.block.mlp.fc1",
+       "output_shape": [
+        2,
+        257,
+        1536
+       ],
+       "params": 591360
+      },
+      {
+       "attrs": {},
+       "id": 12,
+       "input_shapes": [
+        [
+         2,
+         257,
+         1536
+        ]
+       ],
+       "kind": "GELUActivation",
+       "name": "encoder.components.0.module.block.mlp.activation_fn",
+       "output_shape": [
+        2,
+        257,
+        1536
+       ],
+       "params": 0
+      },
+      {
+       "attrs": {
+        "in_features": 1536,
+        "out_features": 384
+       },
+       "id": 13,
+       "input_shapes": [
+        [
+         2,
+         257,
+         1536
+        ]
+       ],
+       "kind": "Linear",
+       "name": "encoder.components.0.module.block.mlp.fc2",
+       "output_shape": [
+        2,
+        257,
+        384
+       ],
+       "params": 590208
+      },
+      {
+       "attrs": {},
+       "id": 14,
+       "input_shapes": [
+        [
+         2,
+         257,
+         384
+        ]
+       ],
+       "kind": "Dinov2LayerScale",
+       "name": "encoder.components.0.module.block.layer_scale2",
+       "output_shape": [
+        2,
+        257,
+        384
+       ],
+       "params": 384
+      },
+      {
+       "attrs": {},
+       "id": 15,
+       "input_shapes": [
+        [
+         2,
+         257,
+         384
+        ]
+       ],
+       "kind": "Identity",
+       "name": "encoder.components.0.module.block.drop_path",
+       "output_shape": [
+        2,
+        257,
+        384
+       ],
+       "params": 0
+      },
+      {
+       "attrs": {},
+       "id": 16,
+       "input_shapes": [
+        [
+         2,
+         257,
+         384
+        ],
+        [
+         2,
+         257,
+         384
+        ]
+       ],
+       "kind": "add",
+       "name": "",
+       "output_shape": [
+        2,
+        257,
+        384
+       ],
+       "params": null
+      },
+      {
+       "attrs": {},
+       "id": 17,
+       "input_shapes": [
+        [
+         2,
+         257,
+         384
+        ]
+       ],
+       "kind": "LayerNorm",
+       "name": "encoder.components.1.module",
+       "output_shape": [
+        2,
+        257,
+        384
+       ],
+       "params": 768
+      },
+      {
+       "attrs": {
+        "in_features": 384,
+        "out_features": 8
+       },
+       "id": 18,
+       "input_shapes": [
+        [
+         2,
+         384
+        ]
+       ],
+       "kind": "Linear",
+       "name": "linear",
+       "output_shape": [
+        2,
+        8
+       ],
+       "params": 3080
+      },
+      {
+       "attrs": {},
+       "id": 19,
+       "input_shapes": [
+        [
+         2,
+         8
+        ]
+       ],
+       "kind": "output",
+       "name": "",
+       "output_shape": null,
+       "params": null
+      }
+     ]
+    },
+    "input_shape": [
+     2,
+     257,
+     384
+    ],
+    "latency_us": 30041.023,
+    "layers": [
+     {
+      "depth": 0,
+      "input_shape": [
+       2,
+       257,
+       384
+      ],
+      "leaf": false,
+      "name": "Probe",
+      "output_shape": [
+       2,
+       8
+      ],
+      "params": null,
+      "type": "Probe"
+     },
+     {
+      "depth": 1,
+      "input_shape": [
+       2,
+       257,
+       384
+      ],
+      "leaf": false,
+      "name": "encoder",
+      "output_shape": [
+       2,
+       257,
+       384
+      ],
+      "params": null,
+      "type": "Serial"
+     },
+     {
+      "depth": 3,
+      "input_shape": [
+       2,
+       257,
+       384
+      ],
+      "leaf": false,
+      "name": "0",
+      "output_shape": [
+       2,
+       257,
+       384
+      ],
+      "params": null,
+      "type": "Lift"
+     },
+     {
+      "depth": 4,
+      "input_shape": [
+       2,
+       257,
+       384
+      ],
+      "leaf": false,
+      "name": "module",
+      "output_shape": [
+       2,
+       257,
+       384
+      ],
+      "params": null,
+      "type": "Block"
+     },
+     {
+      "depth": 5,
+      "input_shape": [
+       2,
+       257,
+       384
+      ],
+      "leaf": false,
+      "name": "block",
+      "output_shape": [
+       2,
+       257,
+       384
+      ],
+      "params": null,
+      "type": "Dinov2Layer"
+     },
+     {
+      "depth": 6,
+      "input_shape": [
+       2,
+       257,
+       384
+      ],
+      "leaf": true,
+      "name": "norm1",
+      "output_shape": [
+       2,
+       257,
+       384
+      ],
+      "params": 768,
+      "type": "LayerNorm"
+     },
+     {
+      "depth": 6,
+      "input_shape": [
+       2,
+       257,
+       384
+      ],
+      "leaf": false,
+      "name": "attention",
+      "output_shape": [
+       2,
+       257,
+       384
+      ],
+      "params": null,
+      "type": "Dinov2Attention"
+     },
+     {
+      "depth": 7,
+      "input_shape": [
+       2,
+       257,
+       384
+      ],
+      "leaf": true,
+      "name": "q_proj",
+      "output_shape": [
+       2,
+       257,
+       384
+      ],
+      "params": 147840,
+      "type": "Linear"
+     },
+     {
+      "depth": 7,
+      "input_shape": [
+       2,
+       257,
+       384
+      ],
+      "leaf": true,
+      "name": "k_proj",
+      "output_shape": [
+       2,
+       257,
+       384
+      ],
+      "params": 147840,
+      "type": "Linear"
+     },
+     {
+      "depth": 7,
+      "input_shape": [
+       2,
+       257,
+       384
+      ],
+      "leaf": true,
+      "name": "v_proj",
+      "output_shape": [
+       2,
+       257,
+       384
+      ],
+      "params": 147840,
+      "type": "Linear"
+     },
+     {
+      "depth": 7,
+      "input_shape": [
+       2,
+       257,
+       384
+      ],
+      "leaf": true,
+      "name": "o_proj",
+      "output_shape": [
+       2,
+       257,
+       384
+      ],
+      "params": 147840,
+      "type": "Linear"
+     },
+     {
+      "depth": 6,
+      "input_shape": [
+       2,
+       257,
+       384
+      ],
+      "leaf": true,
+      "name": "layer_scale1",
+      "output_shape": [
+       2,
+       257,
+       384
+      ],
+      "params": 384,
+      "type": "Dinov2LayerScale"
+     },
+     {
+      "depth": 6,
+      "input_shape": [
+       2,
+       257,
+       384
+      ],
+      "leaf": true,
+      "name": "drop_path",
+      "output_shape": [
+       2,
+       257,
+       384
+      ],
+      "params": 0,
+      "type": "Identity"
+     },
+     {
+      "depth": 6,
+      "input_shape": [
+       2,
+       257,
+       384
+      ],
+      "leaf": true,
+      "name": "norm2",
+      "output_shape": [
+       2,
+       257,
+       384
+      ],
+      "params": 768,
+      "type": "LayerNorm"
+     },
+     {
+      "depth": 6,
+      "input_shape": [
+       2,
+       257,
+       384
+      ],
+      "leaf": false,
+      "name": "mlp",
+      "output_shape": [
+       2,
+       257,
+       384
+      ],
+      "params": null,
+      "type": "Dinov2MLP"
+     },
+     {
+      "depth": 7,
+      "input_shape": [
+       2,
+       257,
+       384
+      ],
+      "leaf": true,
+      "name": "fc1",
+      "output_shape": [
+       2,
+       257,
+       1536
+      ],
+      "params": 591360,
+      "type": "Linear"
+     },
+     {
+      "depth": 7,
+      "input_shape": [
+       2,
+       257,
+       1536
+      ],
+      "leaf": true,
+      "name": "activation_fn",
+      "output_shape": [
+       2,
+       257,
+       1536
+      ],
+      "params": 0,
+      "type": "GELUActivation"
+     },
+     {
+      "depth": 7,
+      "input_shape": [
+       2,
+       257,
+       1536
+      ],
+      "leaf": true,
+      "name": "fc2",
+      "output_shape": [
+       2,
+       257,
+       384
+      ],
+      "params": 590208,
+      "type": "Linear"
+     },
+     {
+      "depth": 6,
+      "input_shape": [
+       2,
+       257,
+       384
+      ],
+      "leaf": true,
+      "name": "layer_scale2",
+      "output_shape": [
+       2,
+       257,
+       384
+      ],
+      "params": 384,
+      "type": "Dinov2LayerScale"
+     },
+     {
+      "depth": 6,
+      "input_shape": [
+       2,
+       257,
+       384
+      ],
+      "leaf": true,
+      "name": "drop_path",
+      "output_shape": [
+       2,
+       257,
+       384
+      ],
+      "params": 0,
+      "type": "Identity"
+     },
+     {
+      "depth": 3,
+      "input_shape": [
+       2,
+       257,
+       384
+      ],
+      "leaf": false,
+      "name": "1",
+      "output_shape": [
+       2,
+       257,
+       384
+      ],
+      "params": null,
+      "type": "Lift"
+     },
+     {
+      "depth": 4,
+      "input_shape": [
+       2,
+       257,
+       384
+      ],
+      "leaf": true,
+      "name": "module",
+      "output_shape": [
+       2,
+       257,
+       384
+      ],
+      "params": 768,
+      "type": "LayerNorm"
+     },
+     {
+      "depth": 1,
+      "input_shape": [
+       2,
+       384
+      ],
+      "leaf": true,
+      "name": "linear",
+      "output_shape": [
+       2,
+       8
+      ],
+      "params": 3080,
+      "type": "Linear"
+     }
+    ],
+    "n_params": 1779080,
+    "n_trainable": 3080,
+    "output_shape": [
+     2,
+     8
+    ],
+    "signature": "LayerNorm(384->384) > Linear(384->384) > Linear(384->384) > Linear(384->384) > Linear(384->384) > Dinov2LayerScale(384->384) > Identity > LayerNorm(384->384) > Linear(384->1536) > GELUActivation > Linear(1536->384) > Dinov2LayerScale(384->384) > Identity > LayerNorm(384->384) > Linear(384->8)",
+    "summary": "==================================================================================================================================\nLayer (type:depth-idx)                                  Input Shape               Output Shape              Param #\n==================================================================================================================================\nProbe                                                   [2, 257, 384]             [2, 8]                    --\n\u251c\u2500Serial: 1-1                                           [2, 257, 384]             [2, 257, 384]             --\n\u2502    \u2514\u2500ModuleList: 2-1                                  --                        --                        --\n\u2502    \u2502    \u2514\u2500Lift: 3-1                                   [2, 257, 384]             [2, 257, 384]             --\n\u2502    \u2502    \u2502    \u2514\u2500Block: 4-1                             [2, 257, 384]             [2, 257, 384]             --\n\u2502    \u2502    \u2502    \u2502    \u2514\u2500Dinov2Layer: 5-1                  [2, 257, 384]             [2, 257, 384]             --\n\u2502    \u2502    \u2502    \u2502    \u2502    \u2514\u2500LayerNorm: 6-1               [2, 257, 384]             [2, 257, 384]             (768)\n\u2502    \u2502    \u2502    \u2502    \u2502    \u2514\u2500Dinov2Attention: 6-2         [2, 257, 384]             [2, 257, 384]             --\n\u2502    \u2502    \u2502    \u2502    \u2502    \u2502    \u2514\u2500Linear: 7-1             [2, 257, 384]             [2, 257, 384]             (147,840)\n\u2502    \u2502    \u2502    \u2502    \u2502    \u2502    \u2514\u2500Linear: 7-2             [2, 257, 384]             [2, 257, 384]             (147,840)\n\u2502    \u2502    \u2502    \u2502    \u2502    \u2502    \u2514\u2500Linear: 7-3             [2, 257, 384]             [2, 257, 384]             (147,840)\n\u2502    \u2502    \u2502    \u2502    \u2502    \u2502    \u2514\u2500Linear: 7-4             [2, 257, 384]             [2, 257, 384]             (147,840)\n\u2502    \u2502    \u2502    \u2502    \u2502    \u2514\u2500Dinov2LayerScale: 6-3        [2, 257, 384]             [2, 257, 384]             (384)\n\u2502    \u2502    \u2502    \u2502    \u2502    \u2514\u2500Identity: 6-4                [2, 257, 384]             [2, 257, 384]             --\n\u2502    \u2502    \u2502    \u2502    \u2502    \u2514\u2500LayerNorm: 6-5               [2, 257, 384]             [2, 257, 384]             (768)\n\u2502    \u2502    \u2502    \u2502    \u2502    \u2514\u2500Dinov2MLP: 6-6               [2, 257, 384]             [2, 257, 384]             --\n\u2502    \u2502    \u2502    \u2502    \u2502    \u2502    \u2514\u2500Linear: 7-5             [2, 257, 384]             [2, 257, 1536]            (591,360)\n\u2502    \u2502    \u2502    \u2502    \u2502    \u2502    \u2514\u2500GELUActivation: 7-6     [2, 257, 1536]            [2, 257, 1536]            --\n\u2502    \u2502    \u2502    \u2502    \u2502    \u2502    \u2514\u2500Linear: 7-7             [2, 257, 1536]            [2, 257, 384]             (590,208)\n\u2502    \u2502    \u2502    \u2502    \u2502    \u2514\u2500Dinov2LayerScale: 6-7        [2, 257, 384]             [2, 257, 384]             (384)\n\u2502    \u2502    \u2502    \u2502    \u2502    \u2514\u2500Identity: 6-8                [2, 257, 384]             [2, 257, 384]             --\n\u2502    \u2502    \u2514\u2500Lift: 3-2                                   [2, 257, 384]             [2, 257, 384]             --\n\u2502    \u2502    \u2502    \u2514\u2500LayerNorm: 4-2                         [2, 257, 384]             [2, 257, 384]             (768)\n\u251c\u2500Linear: 1-2                                           [2, 384]                  [2, 8]                    3,080\n==================================================================================================================================\nTotal params: 1,779,080\nTrainable params: 3,080\nNon-trainable params: 1,776,000\nTotal mult-adds (Units.MEGABYTES): 3.56\n==================================================================================================================================\nInput size (MB): 0.79\nForward/backward pass size (MB): 22.11\nParams size (MB): 7.12\nEstimated Total Size (MB): 30.01\n=================================================================================================================================="
+   }
+  },
+  "attrs": {
+   "accuracy": [
+    0.303,
+    0.416,
+    0.334,
+    0.465,
+    0.463,
+    0.463,
+    0.465,
+    0.508,
+    0.52,
+    0.521
+   ],
+   "accuracy_std": 0.0,
+   "architecture": "LayerNorm(384->384) > Linear(384->384) > Linear(384->384) > Linear(384->384) > Linear(384->384) > Dinov2LayerScale(384->384) > Identity > LayerNorm(384->384) > Linear(384->1536) > GELUActivation > Linear(1536->384) > Dinov2LayerScale(384->384) > Identity > LayerNorm(384->384) > Linear(384->8)",
+   "confusion": {
+    "classes": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10"
+    ],
+    "counts": [
+     [
+      105,
+      15,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      19,
+      93,
+      14,
+      4,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      41,
+      44,
+      41,
+      11,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      3,
+      19,
+      56,
+      33,
+      3,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      6,
+      31,
+      54,
+      29,
+      4,
+      3
+     ],
+     [
+      0,
+      0,
+      1,
+      11,
+      29,
+      37,
+      34,
+      16
+     ],
+     [
+      0,
+      0,
+      0,
+      1,
+      9,
+      15,
+      36,
+      63
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      5,
+      15,
+      96
+     ]
+    ]
+   },
+   "dataset": "clevr-count",
+   "flops_per_image": 1010966016,
+   "latency_us": 30041.023,
+   "macro_f1": [
+    0.23866,
+    0.36012,
+    0.24053,
+    0.40561,
+    0.44013,
+    0.42572,
+    0.42149,
+    0.49164,
+    0.51819,
+    0.50963
+   ],
+   "macro_f1_std": 0.0,
+   "macro_recall": [
+    0.31062,
+    0.41543,
+    0.33199,
+    0.4617,
+    0.46431,
+    0.47502,
+    0.46722,
+    0.50935,
+    0.52169,
+    0.52628
+   ],
+   "macro_recall_std": 0.0,
+   "metrics": {
+    "accuracy": 0.521,
+    "f1": {
+     "10": 0.65085,
+     "3": 0.85366,
+     "4": 0.65724,
+     "5": 0.39462,
+     "6": 0.43411,
+     "7": 0.40755,
+     "8": 0.34101,
+     "9": 0.33803
+    },
+    "macro_f1": 0.50963,
+    "macro_recall": 0.52628,
+    "precision": {
+     "10": 0.53933,
+     "3": 0.84677,
+     "4": 0.60784,
+     "5": 0.51163,
+     "6": 0.38889,
+     "7": 0.39416,
+     "8": 0.41573,
+     "9": 0.40449
+    },
+    "recall": {
+     "10": 0.82051,
+     "3": 0.86066,
+     "4": 0.71538,
+     "5": 0.32117,
+     "6": 0.49123,
+     "7": 0.42188,
+     "8": 0.28906,
+     "9": 0.29032
+    }
+   },
+   "metrics_std": {
+    "accuracy": 0.0,
+    "f1": {
+     "10": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "5": 0.0,
+     "6": 0.0,
+     "7": 0.0,
+     "8": 0.0,
+     "9": 0.0
+    },
+    "macro_f1": 0.0,
+    "macro_recall": 0.0,
+    "precision": {
+     "10": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "5": 0.0,
+     "6": 0.0,
+     "7": 0.0,
+     "8": 0.0,
+     "9": 0.0
+    },
+    "recall": {
+     "10": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "5": 0.0,
+     "6": 0.0,
+     "7": 0.0,
+     "8": 0.0,
+     "9": 0.0
+    }
+   },
+   "n_params": 1779080,
+   "n_repeats": 1,
+   "name": "linear probe",
+   "role": "baseline",
+   "run_id": "d98860663ee54c20991f678909559e59",
+   "session": "2026-12-15 09:36:03",
+   "test_loss": [
+    1.7387,
+    1.5136,
+    1.54705,
+    1.24986,
+    1.1896,
+    1.17651,
+    1.19692,
+    1.09449,
+    1.08135,
+    1.08466
+   ],
+   "train_loss": [
+    1.92435,
+    1.55683,
+    1.52916,
+    1.30045,
+    1.22718,
+    1.09101,
+    1.06979,
+    1.02911,
+    0.98122,
+    0.96355
+   ],
+   "train_seconds": 159.513
+  },
+  "distributions": {
+   "attend": {
+    "attributes": {
+     "choices": [
+      false,
+      true
+     ]
+    },
+    "name": "CategoricalDistribution"
+   },
+   "encoder": {
+    "attributes": {
+     "choices": [
+      "dinov2-small",
+      "dinov2-base"
+     ]
+    },
+    "name": "CategoricalDistribution"
+   },
+   "pool": {
+    "attributes": {
+     "choices": [
+      "cls",
+      "mean",
+      "both"
+     ]
+    },
+    "name": "CategoricalDistribution"
+   },
+   "schedule": {
+    "attributes": {
+     "choices": [
+      "constant",
+      "warmup-cosine",
+      "warmup-linear"
+     ]
+    },
+    "name": "CategoricalDistribution"
+   },
+   "start": {
+    "attributes": {
+     "choices": [
+      "pretrained",
+      "random"
+     ]
+    },
+    "name": "CategoricalDistribution"
+   }
+  },
+  "end_time": 1797324298920,
+  "experiment": "lesson5-notebook-runs",
+  "intermediate": [
+   {
+    "step": 0,
+    "value": 0.521
+   }
+  ],
+  "params": {
+   "attend": false,
+   "blocks_left": 1,
+   "dataset": "clevr-count",
+   "depth": 0,
+   "dim": 384,
+   "dropout": 0.0,
+   "encoder": "dinov2-small",
+   "epochs": 10,
+   "lr": 0.01,
+   "lr_blocks": 3e-05,
+   "n_frozen": 1,
+   "n_labels": 4000,
+   "n_tokens": 257,
+   "pool": "mean",
+   "schedule": "warmup-cosine",
+   "start": "pretrained",
+   "steps_per_epoch": 75,
+   "unfrozen": 0,
+   "weight_decay": 0.01,
+   "width": 0
+  },
+  "run_id": "d98860663ee54c20991f678909559e59",
+  "run_name": "linear probe",
+  "start_time": 1797324298038,
+  "status": "COMPLETE",
+  "study": {
+   "attrs": {
+    "idea": "lesson 5 as handed out",
+    "idea_author": "course",
+    "idea_id": "b98dc095604c087595dd0d4db1ef4eaa76e6ed2a4d82654c7218cb2e9623fb29",
+    "idea_name": "chipper-cod-92",
+    "idea_parents": "",
+    "objective": "accuracy"
+   },
+   "direction": "maximize"
+  },
+  "value": 0.521
+ },
+ "schema": "mads-run/2",
+ "student": "jeffreyhalters-ops",
+ "submitted_at": "2026-12-15T18:56:25Z"
+}
