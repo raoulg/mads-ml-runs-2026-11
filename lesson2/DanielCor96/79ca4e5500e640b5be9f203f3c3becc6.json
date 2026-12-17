@@ -560,30 +560,6 @@
     "state": false,
     "width": 13
    },
-   "confusion": {
-    "classes": [
-     "N",
-     "S",
-     "V"
-    ],
-    "counts": [
-     [
-      8662,
-      55,
-      2267
-     ],
-     [
-      271,
-      0,
-      111
-     ],
-     [
-      428,
-      0,
-      583
-     ]
-    ]
-   },
    "dataset": "mitbih",
    "epochs": 8,
    "excite": false,

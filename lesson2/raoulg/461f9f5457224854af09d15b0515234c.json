@@ -9,30 +9,6 @@
   "artifacts": {},
   "attrs": {
    "accuracy_std": 0.0,
-   "confusion": {
-    "classes": [
-     "N",
-     "S",
-     "V"
-    ],
-    "counts": [
-     [
-      10480,
-      120,
-      384
-     ],
-     [
-      248,
-      7,
-      127
-     ],
-     [
-      512,
-      1,
-      498
-     ]
-    ]
-   },
    "dataset": "mitbih",
    "macro_recall_std": 0.0,
    "metrics": {

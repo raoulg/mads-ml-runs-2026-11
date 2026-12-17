@@ -78,30 +78,6 @@
   "attrs": {
    "accuracy_std": 0.0003,
    "architecture": "Flatten > Linear(374->3)",
-   "confusion": {
-    "classes": [
-     "N",
-     "S",
-     "V"
-    ],
-    "counts": [
-     [
-      32793,
-      19,
-      140
-     ],
-     [
-      943,
-      2,
-      201
-     ],
-     [
-      2880,
-      0,
-      153
-     ]
-    ]
-   },
    "dataset": "mitbih",
    "flops_per_image": 2244,
    "latency_us": 0.252,

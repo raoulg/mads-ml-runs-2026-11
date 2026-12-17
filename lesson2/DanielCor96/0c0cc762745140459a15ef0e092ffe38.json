@@ -523,30 +523,6 @@
     "state": false,
     "width": 32
    },
-   "confusion": {
-    "classes": [
-     "N",
-     "S",
-     "V"
-    ],
-    "counts": [
-     [
-      10801,
-      113,
-      70
-     ],
-     [
-      183,
-      10,
-      189
-     ],
-     [
-      332,
-      2,
-      677
-     ]
-    ]
-   },
    "dataset": "mitbih",
    "depth": 3,
    "downsample": "pool",
