@@ -635,30 +635,6 @@
   "attrs": {
    "accuracy_std": 0.01782,
    "architecture": "GaussianNoise > Conv1d(187->187) > Conv1d(187->187) > GELU > MaxPool1d > Conv1d(93->93) > GELU > MaxPool1d > Conv1d(46->46) > GELU > MaxPool1d > Conv1d(23->23) > GELU > MaxPool1d > Conv1d(11->11) > GELU > MaxPool1d > Dropout > Linear(125->3)",
-   "confusion": {
-    "classes": [
-     "N",
-     "S",
-     "V"
-    ],
-    "counts": [
-     [
-      27155,
-      1486,
-      4311
-     ],
-     [
-      447,
-      79,
-      620
-     ],
-     [
-      596,
-      43,
-      2394
-     ]
-    ]
-   },
    "dataset": "mitbih",
    "macro_recall_std": 0.0159,
    "metrics": {

@@ -75,30 +75,6 @@
   "attrs": {
    "accuracy_std": 4e-05,
    "architecture": "Flatten > Linear(187->3)",
-   "confusion": {
-    "classes": [
-     "N",
-     "S",
-     "V"
-    ],
-    "counts": [
-     [
-      32931,
-      0,
-      21
-     ],
-     [
-      890,
-      0,
-      256
-     ],
-     [
-      3002,
-      0,
-      31
-     ]
-    ]
-   },
    "dataset": "mitbih",
    "macro_recall_std": 0.00039,
    "metrics": {

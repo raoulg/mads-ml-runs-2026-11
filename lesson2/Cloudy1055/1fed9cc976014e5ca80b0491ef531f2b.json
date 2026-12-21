@@ -433,30 +433,6 @@
   "attrs": {
    "accuracy_std": 0.00852,
    "architecture": "GaussianNoise > Conv1d(187->187) > Conv1d(187->187) > GELU > MaxPool1d > Conv1d(93->93) > GELU > MaxPool1d > Conv1d(46->46) > GELU > MaxPool1d > Dropout > Linear(736->3)",
-   "confusion": {
-    "classes": [
-     "N",
-     "S",
-     "V"
-    ],
-    "counts": [
-     [
-      31846,
-      313,
-      793
-     ],
-     [
-      584,
-      22,
-      540
-     ],
-     [
-      1077,
-      8,
-      1948
-     ]
-    ]
-   },
    "dataset": "mitbih",
    "flops_per_image": 3402496,
    "latency_us": 134.513,
